@@ -137,11 +137,11 @@ class SpecCameraAdmin(ModelView):
         ),
         BooleanField(
             'has_dual_gain',
-            label='Dual Gain ISO',
+            label='Двойное базовое ISO',
         ),
         StringField(
             'dual_gain_switch_iso',
-            label='ISO переключения Dual Gain',
+            label='Порог переключения Dual Gain ISO',
         ),
 
 
@@ -276,26 +276,32 @@ class SpecCameraAdmin(ModelView):
         StringField(
             'raw_video_max_resolution',
             label='Максимальное разрешение RAW-видео',
+            help_text='Например для Nikon Z8: макс разрешение 8к',
         ),
         IntegerField(
             'raw_video_max_fps_at_max_resolution',
             label='Макс. fps RAW при максимальном разрешении',
+            help_text='Например для Nikon Z8: при 8к максимально 60к/с',
         ),
         IntegerField(
             'raw_video_max_fps',
             label='Максимальный fps RAW-видео',
+            help_text='Например для Nikon Z8: максимально 120к/с',
         ),
         StringField(
             'raw_video_max_resolution_at_max_fps',
             label='Разрешение RAW при максимальном fps',
+            help_text='Например для Nikon Z8: 4к при максимальном 120к/с',
         ),
         IntegerField(
             'raw_video_max_bitrate_mbps',
             label='Максимальный битрейт RAW-видео, Мбит/с',
+            help_text='Например для Nikon Z8: максимальный битрейт 5780 Мбит/с при 8к',
         ),
         IntegerField(
             'raw_video_max_bit_depth',
-            label='Максимальная битность RAW-видео',
+            label='Максимальная глубина цвета RAW-видео',
+            help_text='Например для Nikon Z8: 12бит',
         ),
         BooleanField(
             'has_internal_raw_video',
@@ -312,18 +318,22 @@ class SpecCameraAdmin(ModelView):
         BooleanField(
             'has_log_profile',
             label='Поддержка Log-профилей',
+            help_text='(S-Log, C-Log, N-Log)',
         ),
         StringField(
             'video_codecs',
             label='Поддерживаемые видеокодеки',
+            help_text='Например: H.264, H.265/HEVC, ProRes, AV1',
         ),
         IntegerField(
             'video_max_bit_depth',
             label='Максимальная битность видео',
+            help_text='Максимальная битность кодированного видео',
         ),
         IntegerField(
             'video_max_bitrate_mbps',
             label='Максимальный битрейт видео, Мбит/с',
+            help_text='Максимальный битрейт кодированного видео, Мбит/с',
         ),
 
 
@@ -338,7 +348,9 @@ class SpecCameraAdmin(ModelView):
             label='Поддерживаемые типы карт памяти',
             enum=CardType,
             multiple=True,
+            help_text='SD, CFexpress type A, CFexpress type B, XQD',
         ),
+
 
 
 
@@ -391,7 +403,7 @@ class SpecCameraAdmin(ModelView):
 
 
 
-        # === Корпус ===
+        # === Физические характеристики ===
         IntegerField('weight_g',label='Вес, г',),
         FloatField('width_mm', label='Ширина, мм'),
         FloatField('height_mm', label='Высота, мм'),

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-06-26 18:02+0300\n"
+"POT-Creation-Date: 2026-09-15 19:37+0300\n"
 "PO-Revision-Date: 2026-06-06 18:48+0300\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ru\n"
@@ -24,46 +24,42 @@ msgid "index"
 msgstr "Главная"
 
 #: templates/includes/header.html:13 templates/index_page.html:11
-#: templates/tools/calculator_fov.html:9 templates/tools/tools_list.html:3
-#: templates/tools/tools_list.html:9 templates/tools/tools_list.html:12
+#: templates/tools/calculator_fov.html:9
+#: templates/tools/exposure_equivalence.html:10
+#: templates/tools/tools_list.html:3 templates/tools/tools_list.html:9
+#: templates/tools/tools_list.html:12
 msgid "Tools"
 msgstr "Инструменты"
 
-#: templates/gear/camera_detail.html:8 templates/gear/camera_list.html:8
-#: templates/gear/compare/lens_comparison.html:8
+#: templates/gear/camera_detail.html:10 templates/gear/camera_list.html:8
+#: templates/gear/compare/comparison_lists.html:8
 #: templates/gear/lens_detail.html:8 templates/gear/lens_list.html:8
 #: templates/gear/manufacturer.html:8 templates/gear/manufacturer_list.html:8
-#: templates/tools/calculator_fov.html:8 templates/tools/tools_list.html:8
+#: templates/tools/calculator_fov.html:8
+#: templates/tools/exposure_equivalence.html:9
+#: templates/tools/tools_list.html:8
 msgid "Home"
 msgstr "Главная"
 
-#: templates/gear/camera_detail.html:9 templates/gear/camera_list.html:9
+#: templates/gear/camera_detail.html:11 templates/gear/camera_list.html:9
 #: templates/gear/lens_detail.html:9 templates/gear/lens_list.html:9
 #: templates/gear/manufacturer.html:9 templates/gear/manufacturer_list.html:12
 msgid "Manufacturers"
 msgstr "Производители"
 
-#: templates/gear/camera_detail.html:11 templates/gear/camera_list.html:3
+#: templates/gear/camera_detail.html:14 templates/gear/camera_list.html:3
 #: templates/gear/camera_list.html:11 templates/gear/camera_list.html:14
 #: templates/gear/manufacturer.html:15
 msgid "List of all cameras"
 msgstr "Список всех камер"
 
-#: templates/gear/camera_detail.html:16 templates/tools/calculator_fov.html:88
-msgid "Sensor"
-msgstr "Датчик"
+#: templates/gear/camera_detail.html:34 templates/gear/lens_detail.html:30
+msgid "Add to the comparison"
+msgstr "Добавить к сравнению"
 
-#: templates/gear/camera_detail.html:17
-#: templates/gear/compare/lens_comparison.html:58
-#: templates/gear/lens_includes/specs.html:4
-msgid "Manufacturer"
-msgstr "Производитель"
-
-#: templates/gear/camera_detail.html:18
-#: templates/gear/compare/lens_comparison.html:65
-#: templates/gear/lens_includes/specs.html:5
-msgid "Mount"
-msgstr "Байонет"
+#: templates/gear/camera_detail.html:34 templates/gear/lens_detail.html:30
+msgid "Already on the comparison list"
+msgstr "Уже есть в списке для сравнения"
 
 #: templates/gear/lens_detail.html:11 templates/gear/lens_list.html:3
 #: templates/gear/lens_list.html:11 templates/gear/lens_list.html:14
@@ -71,402 +67,1501 @@ msgstr "Байонет"
 msgid "List of all lenses"
 msgstr "Список всех объективов"
 
-#: templates/gear/lens_detail.html:29
-msgid "Add to the comparison"
-msgstr "Добавить к сравнению"
-
-#: templates/gear/lens_detail.html:29
-msgid "Already on the comparison list"
-msgstr "Уже есть в списке для сравнения"
-
-#: templates/gear/lens_detail.html:35
+#: templates/gear/lens_detail.html:37
 msgid "Appearance"
 msgstr "Внешний вид"
 
-#: templates/gear/lens_detail.html:39
+#: templates/gear/lens_detail.html:41
 msgid "The images haven't been uploaded yet."
 msgstr "Изображения еще не были загружены."
 
-#: templates/gear/lens_detail.html:45
-msgid "Sample files"
-msgstr "Примеры файлов"
+#: templates/gear/lens_detail.html:47
+msgid "Sample photography"
+msgstr "Пример фотографий"
 
-#: templates/gear/lens_detail.html:50
-msgid "MTF Charts"
-msgstr "Графики MTF"
-
-#: templates/gear/lens_detail.html:54
+#: templates/gear/lens_detail.html:51 templates/gear/lens_detail.html:66
 msgid "Charts are not available yet."
 msgstr "Графики пока недоступны."
 
-#: templates/gear/lens_detail.html:60
+#: templates/gear/lens_detail.html:57
+#, fuzzy
+msgid "Sample RAW files"
+msgstr "Примеры файлов"
+
+#: templates/gear/lens_detail.html:62
+msgid "MTF Charts"
+msgstr "Графики MTF"
+
+#: templates/gear/lens_detail.html:72
 msgid "Scheme"
 msgstr "Схема"
 
+#: templates/gear/camera_includes/specs_camera.html:8
+#: templates/gear/compare/camera_comparison.html:66
+#: templates/gear/compare/lens_comparison.html:62
+#: templates/gear/lens_includes/specs_lens.html:6
+msgid "Manufacturer"
+msgstr "Производитель"
+
+#: templates/gear/camera_includes/specs_camera.html:9
+#: templates/gear/compare/camera_comparison.html:73
+#: templates/gear/compare/lens_comparison.html:69
+#: templates/gear/lens_includes/specs_lens.html:7
+msgid "Mount"
+msgstr "Байонет"
+
+#: templates/gear/camera_includes/specs_camera.html:13
+#: templates/gear/compare/camera_comparison.html:80
+#: templates/gear/compare/lens_comparison.html:123
+#: templates/gear/lens_includes/specs_lens.html:11
+msgid "Date of the announcement/start of sales, (y-m-d)"
+msgstr "Дата объявления/начала продаж, (г/м/д)"
+
+#: templates/gear/camera_includes/specs_camera.html:17
+#: templates/gear/compare/camera_comparison.html:87
+#: templates/gear/compare/lens_comparison.html:130
+#: templates/gear/lens_includes/specs_lens.html:15
+msgid "Sales end date, (y-m-d)"
+msgstr "Дата окончания продаж, (г/м/д)"
+
+#: templates/gear/camera_includes/specs_camera.html:27
+#: templates/gear/lens_includes/specs_lens.html:40
+msgid "Specifications"
+msgstr "Спецификации"
+
+#: templates/gear/camera_includes/specs_camera.html:32
+#: templates/gear/camera_includes/specs_camera.html:40
+#: templates/gear/compare/camera_comparison.html:107
+msgid "Camera type"
+msgstr "Тип камеры"
+
+#: templates/gear/camera_includes/specs_camera.html:35
+#: templates/gear/compare/camera_comparison.html:94
+msgid "Camera category"
+msgstr "Категория камеры"
+
+#: templates/gear/camera_includes/specs_camera.html:45
+#: templates/gear/compare/camera_comparison.html:120
+msgid "Medium type"
+msgstr "Тип носителя"
+
+#: templates/gear/camera_includes/specs_camera.html:53
+#: templates/gear/camera_includes/specs_camera.html:56
+#: templates/gear/compare/camera_comparison.html:133
+#, fuzzy
+msgid "Processor"
+msgstr "Процессор"
+
+#: templates/gear/camera_includes/specs_camera.html:63
+#: templates/gear/compare/camera_comparison.html:179
+#: templates/tools/calculator_fov.html:88
+msgid "Sensor"
+msgstr "Датчик"
+
+#: templates/gear/camera_includes/specs_camera.html:67
+#: templates/gear/compare/camera_comparison.html:184
+msgid "Sensor format"
+msgstr "Формат сенсора"
+
+#: templates/gear/camera_includes/specs_camera.html:72
+#: templates/gear/compare/camera_comparison.html:193
+msgid "Sensor technology"
+msgstr "Технология сенсора"
+
+#: templates/gear/camera_includes/specs_camera.html:76
+#: templates/gear/compare/camera_comparison.html:206
+msgid "Global shutter"
+msgstr "Глобальный затвор"
+
+#: templates/gear/camera_includes/specs_camera.html:79
+#: templates/gear/compare/camera_comparison.html:268
+msgid "Maximum RAW bit depth"
+msgstr "Максимальная битность RAW"
+
+#: templates/gear/camera_includes/specs_camera.html:84
+msgid "Maximum readout time"
+msgstr "Макс. время считывания, мс"
+
+#: templates/gear/camera_includes/specs_camera.html:91
+msgid "Sensor size"
+msgstr "Размер сенсора"
+
+#: templates/gear/camera_includes/specs_camera.html:94
+#: templates/gear/compare/camera_comparison.html:261
+#: templates/tools/exposure_equivalence.html:126
+msgid "Crop factor"
+msgstr "Кроп-фактор"
+
+#: templates/gear/camera_includes/specs_camera.html:100
+#: templates/gear/compare/camera_comparison.html:227
+msgid "Sensor resolution"
+msgstr "Разрешение сенсора"
+
+#: templates/gear/camera_includes/specs_camera.html:106
+#: templates/gear/compare/camera_comparison.html:240
+msgid "Effective megapixels"
+msgstr "Эффективные мегапиксели"
+
+#: templates/gear/camera_includes/specs_camera.html:112
+#: templates/gear/compare/camera_comparison.html:254
+msgid "Pixel pitch"
+msgstr "Размер пикселя"
+
+#: templates/gear/camera_includes/specs_camera.html:118
+#: templates/gear/compare/camera_comparison.html:247
+msgid "Native aspect ratio"
+msgstr "Исходное соотношение сторон"
+
+#: templates/gear/camera_includes/specs_camera.html:126
+#: templates/gear/compare/camera_comparison.html:285
+#: templates/gear/compare/lens_comparison.html:294
+#: templates/gear/lens_includes/specs_lens.html:138
+msgid "Stabilization"
+msgstr "Стабилизация"
+
+#: templates/gear/camera_includes/specs_camera.html:127
+#: templates/gear/compare/camera_comparison.html:290
+msgid "In-body image stabilization"
+msgstr "Матричная стабилизация изображения"
+
+#: templates/gear/camera_includes/specs_camera.html:128
+#: templates/gear/compare/lens_comparison.html:313
+#: templates/gear/lens_includes/specs_lens.html:146
+msgid "Stabilization stops"
+msgstr "Кол-во стопов стабилизации"
+
+#: templates/gear/camera_includes/specs_camera.html:134
+#: templates/gear/compare/camera_comparison.html:307
+msgid "ISO"
+msgstr "ISO"
+
+#: templates/gear/camera_includes/specs_camera.html:135
+msgid "Minimum ISO"
+msgstr "Минимальное ISO"
+
+#: templates/gear/camera_includes/specs_camera.html:136
+msgid "Maximum ISO"
+msgstr "Максимальное ISO"
+
+#: templates/gear/camera_includes/specs_camera.html:137
+msgid "Expanded minimum ISO"
+msgstr "Минимальное ISO (расширенное)"
+
+#: templates/gear/camera_includes/specs_camera.html:138
+msgid "Expanded maximum ISO"
+msgstr "Максимальное ISO (расширенное)"
+
+#: templates/gear/camera_includes/specs_camera.html:139
+msgid "Dual native ISO"
+msgstr "Двойное базовое ISO"
+
+#: templates/gear/camera_includes/specs_camera.html:140
+#: templates/gear/compare/camera_comparison.html:345
+msgid "Dual gain switch ISO"
+msgstr "Порог переключения Dual Gain ISO"
+
+#: templates/gear/camera_includes/specs_camera.html:146
+#: templates/gear/compare/camera_comparison.html:355
+msgid "Shutter"
+msgstr "Затвор"
+
+#: templates/gear/camera_includes/specs_camera.html:147
+#: templates/gear/compare/camera_comparison.html:360
+msgid "Minimum shutter speed"
+msgstr "Минимальная выдержка"
+
+#: templates/gear/camera_includes/specs_camera.html:148
+#: templates/gear/compare/camera_comparison.html:367
+msgid "Maximum shutter speed"
+msgstr "Максимальная выдержка"
+
+#: templates/gear/camera_includes/specs_camera.html:149
+msgid "Minimum electronic shutter speed"
+msgstr "Минимальная выдержка электронного затвора"
+
+#: templates/gear/camera_includes/specs_camera.html:150
+#: templates/gear/compare/camera_comparison.html:381
+msgid "Mechanical shutter"
+msgstr "Механический затвор"
+
+#: templates/gear/camera_includes/specs_camera.html:151
+#: templates/gear/compare/camera_comparison.html:388
+msgid "Flash sync speed"
+msgstr "Выдержка синхронизации"
+
+#: templates/gear/camera_includes/specs_camera.html:157
+msgid "Continuous shooting"
+msgstr "Серийная съемка"
+
+#: templates/gear/camera_includes/specs_camera.html:158
+msgid "Mechanical shutter burst rate"
+msgstr "Серийная съёмка: мех. затвор, кадров/с"
+
+#: templates/gear/camera_includes/specs_camera.html:159
+msgid "Electronic shutter burst rate"
+msgstr "Серийная съёмка: элект. затвор, кадров/с"
+
+#: templates/gear/camera_includes/specs_camera.html:160
+msgid "Maximum JPG burst rate"
+msgstr "Серийная съёмка JPG, кадров/с"
+
+#: templates/gear/camera_includes/specs_camera.html:161
+msgid "Maximum RAW burst rate"
+msgstr "Серийная съёмка RAW, кадров/с"
+
+#: templates/gear/camera_includes/specs_camera.html:167
+msgid "Buffer"
+msgstr "Буфер кадров"
+
+#: templates/gear/camera_includes/specs_camera.html:168
+msgid "High-efficiency RAW + JPG buffer"
+msgstr "Буфер High-efficiency RAW + JPG, кадров"
+
+#: templates/gear/camera_includes/specs_camera.html:169
+msgid "Lossless compressed RAW buffer"
+msgstr "Буфер lossless compressed RAW, кадров"
+
+#: templates/gear/camera_includes/specs_camera.html:170
+msgid "High-efficiency RAW buffer"
+msgstr "Буфер High-efficiency RAW, кадров"
+
+#: templates/gear/camera_includes/specs_camera.html:176
+#: templates/gear/compare/camera_comparison.html:455
+#: templates/gear/compare/lens_comparison.html:256
+#: templates/gear/lens_includes/specs_lens.html:117
+msgid "Autofocus"
+msgstr "Автофокус"
+
+#: templates/gear/camera_includes/specs_camera.html:177
+#: templates/gear/compare/camera_comparison.html:460
+msgid "AF points"
+msgstr "Количество точек автофокуса"
+
+#: templates/gear/camera_includes/specs_camera.html:178
+#: templates/gear/compare/camera_comparison.html:467
+msgid "AF detection range"
+msgstr "Минимальная чувствительность AF, EV"
+
+#: templates/gear/camera_includes/specs_camera.html:179
+msgid "Eye and face detection autofocus"
+msgstr "AF по глазам / лицу"
+
+#: templates/gear/camera_includes/specs_camera.html:180
+msgid "Animal detection autofocus"
+msgstr "AF по животным / птицам"
+
+#: templates/gear/camera_includes/specs_camera.html:181
+#: templates/gear/compare/camera_comparison.html:488
+msgid "Detected objects"
+msgstr "Распознаваемые объекты"
+
+#: templates/gear/camera_includes/specs_camera.html:187
+#: templates/gear/compare/camera_comparison.html:498
+msgid "Viewfinder"
+msgstr "Видоискатель"
+
+#: templates/gear/camera_includes/specs_camera.html:188
+#: templates/gear/compare/camera_comparison.html:503
+msgid "Viewfinder type"
+msgstr "Тип видоискателя"
+
+#: templates/gear/camera_includes/specs_camera.html:189
+#: templates/gear/compare/camera_comparison.html:516
+msgid "Viewfinder resolution"
+msgstr "Разрешение видоискателя, точек"
+
+#: templates/gear/camera_includes/specs_camera.html:190
+#: templates/gear/compare/camera_comparison.html:523
+msgid "Viewfinder magnification"
+msgstr "Увеличение видоискателя"
+
+#: templates/gear/camera_includes/specs_camera.html:191
+#: templates/gear/compare/camera_comparison.html:530
+msgid "Viewfinder coverage"
+msgstr "Покрытие видоискателя, %"
+
+
+#: templates/gear/camera_includes/specs_camera.html:197
+#: templates/gear/compare/camera_comparison.html:540
+msgid "Screen"
+msgstr "Экран"
+
+#: templates/gear/camera_includes/specs_camera.html:198
+#: templates/gear/compare/camera_comparison.html:545
+msgid "Screen size"
+msgstr "Диагональ экрана, дюймы"
+
+#: templates/gear/camera_includes/specs_camera.html:199
+#: templates/gear/compare/camera_comparison.html:552
+msgid "Screen resolution"
+msgstr "Разрешение экрана, точек"
+
+#: templates/gear/camera_includes/specs_camera.html:200
+#: templates/gear/compare/camera_comparison.html:559
+msgid "Screen type"
+msgstr "Тип экрана"
+
+#: templates/gear/camera_includes/specs_camera.html:201
+#: templates/gear/compare/camera_comparison.html:572
+msgid "Touchscreen"
+msgstr "Сенсорный экран"
+
+#: templates/gear/camera_includes/specs_camera.html:207
+#: templates/gear/compare/camera_comparison.html:582
+msgid "RAW video"
+msgstr "RAW-видео"
+
+#: templates/gear/camera_includes/specs_camera.html:208
+#: templates/gear/compare/camera_comparison.html:587
+msgid "Maximum RAW video resolution"
+msgstr "Максимальное разрешение RAW-видео"
+
+#: templates/gear/camera_includes/specs_camera.html:209
+msgid "Maximum FPS at maximum RAW resolution"
+msgstr "Макс. fps RAW при максимальном разрешении"
+
+#: templates/gear/camera_includes/specs_camera.html:210
+msgid "Maximum RAW video FPS"
+msgstr "Максимальный fps RAW-видео"
+
+#: templates/gear/camera_includes/specs_camera.html:211
+msgid "RAW resolution at maximum FPS"
+msgstr "Разрешение RAW при максимальном fps"
+
+#: templates/gear/camera_includes/specs_camera.html:213
+#: templates/gear/compare/camera_comparison.html:615
+msgid "Maximum RAW video bitrate"
+msgstr "Максимальный битрейт RAW-видео, Мбит/с"
+
+#: templates/gear/camera_includes/specs_camera.html:214
+#: templates/gear/compare/camera_comparison.html:622
+msgid "Maximum RAW video data rate"
+msgstr "Максимальная скорость потока RAW-видео, МБ/с"
+
+#: templates/gear/camera_includes/specs_camera.html:216
+#: templates/gear/compare/camera_comparison.html:629
+msgid "Maximum RAW video bit depth"
+msgstr "Максимальная глубина цвета RAW-видео"
+
+#: templates/gear/camera_includes/specs_camera.html:217
+#: templates/gear/compare/camera_comparison.html:636
+msgid "Internal RAW video recording"
+msgstr "Запись RAW-видео на карту памяти"
+
+#: templates/gear/camera_includes/specs_camera.html:218
+#: templates/gear/compare/camera_comparison.html:643
+msgid "External RAW video recording"
+msgstr "Запись RAW-видео на внешний носитель"
+
+#: templates/gear/camera_includes/specs_camera.html:224
+#: templates/gear/compare/camera_comparison.html:665
+msgid "Video codecs"
+msgstr "Сжатое / кодированное видео"
+
+#: templates/gear/camera_includes/specs_camera.html:225
+#: templates/gear/compare/camera_comparison.html:658
+msgid "Log profile"
+msgstr "Поддержка Log-профилей"
+
+#: templates/gear/camera_includes/specs_camera.html:226
+msgid "Supported video codecs"
+msgstr "Поддерживаемые видеокодеки"
+
+#: templates/gear/camera_includes/specs_camera.html:227
+#: templates/gear/compare/camera_comparison.html:672
+msgid "Maximum video bit depth"
+msgstr "Максимальная глубина цвета кодированного видео"
+
+#: templates/gear/camera_includes/specs_camera.html:229
+#: templates/gear/compare/camera_comparison.html:679
+msgid "Maximum video bitrate"
+msgstr "Максимальный битрейт кодированного видео"
+
+#: templates/gear/camera_includes/specs_camera.html:230
+#: templates/gear/compare/camera_comparison.html:686
+msgid "Maximum video data rate"
+msgstr "Максимальная скорость потока кодированного видео, МБ/с"
+
+#: templates/gear/camera_includes/specs_camera.html:237
+#: templates/gear/compare/camera_comparison.html:696
+msgid "Storage"
+msgstr "Хранение данных"
+
+#: templates/gear/camera_includes/specs_camera.html:238
+msgid "Memory card slots"
+msgstr "Количество слотов карт памяти"
+
+#: templates/gear/camera_includes/specs_camera.html:240
+msgid "Supported memory cards"
+msgstr "Поддерживаемые типы карт памяти"
+
+#: templates/gear/camera_includes/specs_camera.html:252
+msgid "Interfaces and connectivity"
+msgstr "Интерфейсы и связь"
+
+#: templates/gear/camera_includes/specs_camera.html:253
+#: templates/gear/compare/camera_comparison.html:733
+msgid "Wi-Fi"
+msgstr ""
+
+#: templates/gear/camera_includes/specs_camera.html:254
+#: templates/gear/compare/camera_comparison.html:740
+msgid "Bluetooth"
+msgstr ""
+
+#: templates/gear/camera_includes/specs_camera.html:255
+#: templates/gear/compare/camera_comparison.html:747
+msgid "GPS"
+msgstr ""
+
+#: templates/gear/camera_includes/specs_camera.html:256
+#: templates/gear/compare/camera_comparison.html:754
+msgid "USB type"
+msgstr "Тип USB"
+
+#: templates/gear/camera_includes/specs_camera.html:257
+#: templates/gear/compare/camera_comparison.html:768
+msgid "Headphone jack"
+msgstr "Выход для наушников"
+
+#: templates/gear/camera_includes/specs_camera.html:258
+#: templates/gear/compare/camera_comparison.html:775
+msgid "Microphone jack"
+msgstr "Микрофонный вход"
+
+#: templates/gear/camera_includes/specs_camera.html:259
+#: templates/gear/compare/camera_comparison.html:761
+msgid "HDMI type"
+msgstr "Тип HDMI"
+
+#: templates/gear/camera_includes/specs_camera.html:265
+#: templates/gear/compare/camera_comparison.html:785
+msgid "Power"
+msgstr "Питание"
+
+#: templates/gear/camera_includes/specs_camera.html:266
+#: templates/gear/compare/camera_comparison.html:797
+msgid "Battery model"
+msgstr "Модель аккумулятора"
+
+#: templates/gear/camera_includes/specs_camera.html:267
+msgid "Battery life according to CIPA"
+msgstr "Ресурс аккумулятора по CIPA, кадров"
+
+#: templates/gear/camera_includes/specs_camera.html:268
+#: templates/gear/compare/camera_comparison.html:811
+msgid "USB charging"
+msgstr "Зарядка по USB"
+
+#: templates/gear/camera_includes/specs_camera.html:274
+msgid "Body"
+msgstr "Физические характеристики"
+
+#: templates/gear/camera_includes/specs_camera.html:275
+#: templates/gear/compare/camera_comparison.html:169
+#: templates/gear/compare/lens_comparison.html:159
+#: templates/gear/lens_includes/specs_lens.html:61
+msgid "Weight"
+msgstr "Вес"
+
+#: templates/gear/camera_includes/specs_camera.html:276
+#: templates/gear/compare/camera_comparison.html:148
+msgid "Width"
+msgstr "Ширина"
+
+#: templates/gear/camera_includes/specs_camera.html:277
+#: templates/gear/compare/camera_comparison.html:155
+msgid "Height"
+msgstr "Высота"
+
+#: templates/gear/camera_includes/specs_camera.html:278
+#: templates/gear/compare/camera_comparison.html:162
+msgid "Depth"
+msgstr "Длинна"
+
+#: templates/gear/camera_includes/specs_camera.html:279
+msgid "Dimensions, W × H × D"
+msgstr "Размеры, Ш × В × Д "
+
+#: templates/gear/camera_includes/specs_camera.html:280
+#: templates/gear/compare/camera_comparison.html:840
+#: templates/gear/compare/lens_comparison.html:489
+#: templates/gear/lens_includes/specs_lens.html:234
+msgid "Weather sealing"
+msgstr "Защита от атмосферных воздействий"
+
+#: templates/gear/camera_includes/specs_camera.html:281
+#: templates/gear/compare/camera_comparison.html:790
+msgid "Built-in flash"
+msgstr "Встроенная вспышка"
+
+#: templates/gear/camera_includes/specs_camera.html:289
+#: templates/gear/lens_includes/specs_lens.html:282
+msgid "Reviews/Tests"
+msgstr "Обзоры/тесты"
+
+#: templates/gear/compare/camera_comparison.html:5
+#: templates/gear/compare/camera_comparison.html:15
+#: templates/gear/compare/compare_includes/cameras_list.html:2
+#: templates/gear/compare/compare_includes/cameras_list.html:18
+#: templates/gear/compare/comparison_lists.html:31
+msgid "Camera Comparison"
+msgstr "Сравнение объективов"
+
+#: templates/gear/compare/camera_comparison.html:12
 #: templates/gear/compare/comparison_lists.html:3
-#: templates/gear/compare/comparison_lists.html:6
+#: templates/gear/compare/comparison_lists.html:12
+#: templates/gear/compare/lens_comparison.html:10
 #: templates/includes/header.html:17
 msgid "Comparison Lists"
 msgstr "Списки сравнений"
 
-#: templates/gear/compare/comparison_lists.html:11
-#: templates/gear/compare/comparison_lists.html:27
-#: templates/gear/compare/comparison_lists.html:51
-#: templates/gear/compare/lens_comparison.html:3
-#: templates/gear/compare/lens_comparison.html:11
-msgid "Lens Comparison"
-msgstr "Сравнение объективов"
+#: templates/gear/compare/camera_comparison.html:18
+#: templates/gear/compare/comparison_lists.html:33
+msgid "There are no cameras to compare, add a couple or more!"
+msgstr "Здесь нет линз для сравнения, добавьте пару или больше!"
 
-#: templates/gear/compare/comparison_lists.html:23
-#: templates/gear/compare/lens_comparison.html:17
+#: templates/gear/compare/camera_comparison.html:21
+#: templates/gear/compare/compare_includes/cameras_list.html:14
+#: templates/gear/compare/compare_includes/lenses_list.html:14
+#: templates/gear/compare/lens_comparison.html:19
 msgid "Add one more or more!"
 msgstr "Добавьте еще один или несколько!"
 
-#: templates/gear/compare/comparison_lists.html:44
-#: templates/gear/compare/lens_comparison.html:22
+#: templates/gear/compare/camera_comparison.html:27
+#: templates/gear/compare/compare_includes/cameras_list.html:35
+#: templates/gear/compare/compare_includes/lenses_list.html:36
+#: templates/gear/compare/lens_comparison.html:24
 msgid "Clear the comparison list"
 msgstr "Очистить список сравнения"
 
-#: templates/gear/compare/comparison_lists.html:52
-#: templates/gear/compare/lens_comparison.html:15
-msgid "There are no lenses to compare, add a couple or more!"
-msgstr "Здесь нет линз для сравнения, добавьте пару или больше!"
-
-#: templates/gear/compare/lens_comparison.html:31
+#: templates/gear/compare/camera_comparison.html:37
+#: templates/gear/compare/lens_comparison.html:33
+#: templates/tools/exposure_equivalence.html:48
 msgid "Parameter"
 msgstr "Параметры"
 
-#: templates/gear/compare/lens_comparison.html:53
+#: templates/gear/compare/camera_comparison.html:61
+#: templates/gear/compare/lens_comparison.html:57
 msgid "General"
 msgstr "Общие"
 
-#: templates/gear/compare/lens_comparison.html:72
-#: templates/gear/lens_includes/specs.html:21
-#: templates/tools/calculator_fov.html:94
-msgid "Focal length"
-msgstr "Фокусное расстояние"
-
-#: templates/gear/compare/lens_comparison.html:85
-#: templates/gear/lens_includes/specs.html:63
-msgid "Aperture"
-msgstr "Диафрагма"
-
-#: templates/gear/compare/lens_comparison.html:98
-#: templates/gear/lens_includes/specs.html:43
-msgid "Lens Type"
-msgstr "Тип объектива"
-
-#: templates/gear/compare/lens_comparison.html:105
-#: templates/gear/lens_includes/specs.html:44
-msgid "Construction"
-msgstr "Конструкция"
-
-#: templates/gear/compare/lens_comparison.html:113
-#: templates/gear/lens_includes/specs.html:49
+#: templates/gear/compare/camera_comparison.html:143
+#: templates/gear/compare/lens_comparison.html:140
+#: templates/gear/lens_includes/specs_lens.html:58
 msgid "Physical characteristics"
 msgstr "Физические характеристики"
 
-#: templates/gear/compare/lens_comparison.html:118
-#: templates/gear/lens_includes/specs.html:50
-msgid "Length"
-msgstr "Длинна"
+#: templates/gear/compare/camera_comparison.html:213
+msgid "Sensor width"
+msgstr "Ширина матрицы"
 
-#: templates/gear/compare/lens_comparison.html:125
-#: templates/gear/lens_includes/specs.html:51
-msgid "Diameter"
-msgstr "Диаметр"
+#: templates/gear/compare/camera_comparison.html:220
+#, fuzzy
+msgid "Sensor height"
+msgstr "Высота матрицы"
 
-#: templates/gear/compare/lens_comparison.html:132
-#: templates/gear/lens_includes/specs.html:52
-msgid "Weight"
-msgstr "Вес"
+#: templates/gear/compare/camera_comparison.html:275
+msgid "Maximum sensor readout time"
+msgstr "Максимальное время считывания данных с матрицы"
 
-#: templates/gear/compare/lens_comparison.html:140
-#: templates/gear/lens_includes/specs.html:77
-msgid "Filters"
-msgstr "Фильтры"
+#: templates/gear/compare/camera_comparison.html:297
+msgid "IBIS stops"
+msgstr "Эффективность IBIS, стопов"
 
-#: templates/gear/compare/lens_comparison.html:145
-#: templates/gear/lens_includes/specs.html:78
-msgid "Filter size"
-msgstr "Размер фильтра"
+#: templates/gear/compare/camera_comparison.html:312
+msgid "Native ISO range"
+msgstr "Диапазон нативного ISO"
 
-#: templates/gear/compare/lens_comparison.html:152
-#: templates/gear/lens_includes/specs.html:110
-msgid "Min focus distance"
-msgstr "Минимальное расстояние фокусировки"
+#: templates/gear/compare/camera_comparison.html:325
+msgid "Expanded ISO range"
+msgstr "Диапазон расширенного ISO"
 
-#: templates/gear/compare/lens_comparison.html:159
-#: templates/gear/lens_includes/specs.html:119
-msgid "Image stabilization"
-msgstr "Стабилизация изображения"
+#: templates/gear/compare/camera_comparison.html:338
+msgid "Dual gain"
+msgstr "Двойное базовое ISO"
 
-#: templates/gear/compare/lens_comparison.html:163
-#: templates/gear/compare/lens_comparison.html:176
-#: templates/gear/lens_includes/specs.html:70
-#: templates/gear/lens_includes/specs.html:82
-#: templates/gear/lens_includes/specs.html:88
-#: templates/gear/lens_includes/specs.html:101
-#: templates/gear/lens_includes/specs.html:107
-#: templates/gear/lens_includes/specs.html:121
-#: templates/gear/lens_includes/specs.html:135
-#: templates/gear/lens_includes/specs.html:141
-#: templates/gear/lens_includes/specs.html:152
-#: templates/gear/lens_includes/specs.html:177
-#: templates/gear/lens_includes/specs.html:183
-#: templates/gear/lens_includes/specs.html:189
-#: templates/gear/lens_includes/specs.html:195
-#: templates/gear/lens_includes/specs.html:212
-#: templates/gear/lens_includes/specs.html:218
-#: templates/gear/lens_includes/specs.html:224
-msgid "Yes"
-msgstr "Да"
+#: templates/gear/compare/camera_comparison.html:374
+msgid "Electronic shutter minimum speed"
+msgstr "Минимальная выдержка электронного затвора"
 
-#: templates/gear/compare/lens_comparison.html:163
-#: templates/gear/compare/lens_comparison.html:176
-#: templates/gear/lens_includes/specs.html:70
-#: templates/gear/lens_includes/specs.html:82
-#: templates/gear/lens_includes/specs.html:88
-#: templates/gear/lens_includes/specs.html:101
-#: templates/gear/lens_includes/specs.html:107
-#: templates/gear/lens_includes/specs.html:121
-#: templates/gear/lens_includes/specs.html:135
-#: templates/gear/lens_includes/specs.html:141
-#: templates/gear/lens_includes/specs.html:152
-#: templates/gear/lens_includes/specs.html:177
-#: templates/gear/lens_includes/specs.html:183
-#: templates/gear/lens_includes/specs.html:189
-#: templates/gear/lens_includes/specs.html:195
-#: templates/gear/lens_includes/specs.html:212
-#: templates/gear/lens_includes/specs.html:218
-#: templates/gear/lens_includes/specs.html:224
-msgid "No"
-msgstr "Нет"
+# ===========================================================================
 
-#: templates/gear/compare/lens_comparison.html:172
-#: templates/gear/lens_includes/specs.html:210
-msgid "Weather sealing"
-msgstr "Защита от атмосферных воздействий"
+#: templates/gear/compare/camera_comparison.html:398
+msgid "Continuous shooting and buffer"
+msgstr ""
 
-#: templates/gear/lens_includes/specs.html:9
-msgid "Date of the announcement/start of sales, (y-m-d)"
-msgstr "Дата объявления/начала продаж, (г/м/д)"
+#: templates/gear/compare/camera_comparison.html:403
+msgid "Mechanical shutter burst speed"
+msgstr ""
 
-#: templates/gear/lens_includes/specs.html:13
-msgid "Sales end date, (y-m-d)"
-msgstr "Дата окончания продаж, (г/м/д)"
+#: templates/gear/compare/camera_comparison.html:410
+msgid "Electronic shutter burst speed"
+msgstr ""
 
-#: templates/gear/lens_includes/specs.html:18
-msgid "Minimum focal length"
-msgstr "Минимальное фокусное расстояние"
+#: templates/gear/compare/camera_comparison.html:417
+msgid "JPEG burst speed"
+msgstr ""
 
-#: templates/gear/lens_includes/specs.html:19
-msgid "Maximum focal length"
-msgstr "Максимальное фокусное расстояние"
+#: templates/gear/compare/camera_comparison.html:424
+msgid "RAW burst speed"
+msgstr ""
 
-#: templates/gear/lens_includes/specs.html:27
-msgid "Minimum aperture (max f-number)"
-msgstr "Минимальная диафрагма (max f-number)"
+#: templates/gear/compare/camera_comparison.html:431
+msgid "Buffer: High Efficiency RAW + JPEG"
+msgstr ""
 
-#: templates/gear/lens_includes/specs.html:28
-msgid "Maximum aperture (max f-number)"
-msgstr "Максимальная диафрагма (max f-number)"
+#: templates/gear/compare/camera_comparison.html:431
+#: templates/gear/compare/camera_comparison.html:438
+#: templates/gear/compare/camera_comparison.html:445
+msgid "frames"
+msgstr ""
 
-#: templates/gear/lens_includes/specs.html:30
-msgid "Aperture (max f-number)"
-msgstr "Диафрагма (max f-number)"
+#: templates/gear/compare/camera_comparison.html:438
+msgid "Buffer: Lossless Compressed RAW"
+msgstr ""
 
-#: templates/gear/lens_includes/specs.html:37
-msgid "Specifications"
-msgstr "Спецификации"
+#: templates/gear/compare/camera_comparison.html:445
+msgid "Buffer: High Efficiency RAW"
+msgstr ""
 
-#: templates/gear/lens_includes/specs.html:42
-msgid "Lens design and type"
-msgstr "Конструкция и тип объектива"
-
-#: templates/gear/lens_includes/specs.html:57
-msgid "Sensor coverage format"
-msgstr "Формат покрытия матрицы"
-
-#: templates/gear/lens_includes/specs.html:64
-msgid "Minimum aperture (mix f-number)"
-msgstr "Минимальная диафрагма (mix f-number)"
-
-#: templates/gear/lens_includes/specs.html:65
-msgid "Number of diaphragm blades"
-msgstr "Кол-во лепестков диафрагмы"
-
-#: templates/gear/lens_includes/specs.html:66
-msgid "Type of aperture"
-msgstr "Тип диафрагмы"
-
-#: templates/gear/lens_includes/specs.html:68
-msgid "Rounding of diaphragm blades"
-msgstr "Скругление лепестков диафрагмы"
-
-#: templates/gear/lens_includes/specs.html:80
-msgid "Supports front filters"
-msgstr "Поддерживает фронтальные фильтры"
-
-#: templates/gear/lens_includes/specs.html:86
-msgid "Rear filter holder"
-msgstr "Задний держатель фильтра"
-
-#: templates/gear/lens_includes/specs.html:91
-msgid "Filter mount type"
-msgstr "Тип крепления фильтра"
-
-#: templates/gear/lens_includes/specs.html:96
-msgid "Focusing"
-msgstr "Фокусировка"
-
-#: templates/gear/lens_includes/specs.html:97
-msgid "Focus type"
-msgstr "Тип фокусировки"
-
-#: templates/gear/lens_includes/specs.html:99
-msgid "Autofocus"
+#: templates/gear/compare/camera_comparison.html:474
+#, fuzzy
+msgid "Eye autofocus"
 msgstr "Автофокус"
 
-#: templates/gear/lens_includes/specs.html:105
-msgid "Full time manual focus"
-msgstr "Постоянная ручная фокусировка"
-
-#: templates/gear/lens_includes/specs.html:111
-msgid "Autofocus motor type"
-msgstr "Тип двигателя автофокусировки"
-
-#: templates/gear/lens_includes/specs.html:112
-msgid "Brand name autofocus"
+#: templates/gear/compare/camera_comparison.html:481
+#, fuzzy
+msgid "Animal autofocus"
 msgstr "Брендовое название автофокуса"
 
-#: templates/gear/lens_includes/specs.html:117
-msgid "Stabilization"
-msgstr "Стабилизация"
+#: templates/gear/compare/camera_comparison.html:516
+#: templates/gear/compare/camera_comparison.html:552
+msgid "dots"
+msgstr ""
 
-#: templates/gear/lens_includes/specs.html:124
-msgid "Stabilization name"
-msgstr "Название системы стабилизации"
+#: templates/gear/compare/camera_comparison.html:545
+msgid "inches"
+msgstr ""
 
-#: templates/gear/lens_includes/specs.html:125
-msgid "Stabilization stops"
-msgstr "Кол-во стопов стабилизации"
+#: templates/gear/compare/camera_comparison.html:594
+msgid "RAW video fps at maximum resolution"
+msgstr ""
 
-#: templates/gear/lens_includes/specs.html:130
-msgid "Zoom"
-msgstr "Зум"
+#: templates/gear/compare/camera_comparison.html:601
+msgid "Maximum RAW video fps"
+msgstr ""
 
-#: templates/gear/lens_includes/specs.html:131
-msgid "Zoom type"
-msgstr "Тип зума"
+#: templates/gear/compare/camera_comparison.html:608
+msgid "RAW video resolution at maximum fps"
+msgstr ""
 
-#: templates/gear/lens_includes/specs.html:133
-msgid "Internal zoom"
-msgstr "Внутренний зум"
+#: templates/gear/compare/camera_comparison.html:653
+#: templates/gear/macros/macros_camera_specs.html:6
+#, fuzzy
+msgid "Video"
+msgstr "Главная"
 
-#: templates/gear/lens_includes/specs.html:139
-msgid "Zoom lock"
-msgstr "Фиксатор зума"
+#: templates/gear/compare/camera_comparison.html:701
+msgid "Card slots"
+msgstr ""
 
-#: templates/gear/lens_includes/specs.html:148
-msgid "Macro opportunities"
-msgstr "Макро-возможности"
+#: templates/gear/compare/camera_comparison.html:708
+msgid "Supported card types"
+msgstr ""
 
-#: templates/gear/lens_includes/specs.html:150
-msgid "Macro lens"
-msgstr "Макро объектив"
+#: templates/gear/compare/camera_comparison.html:728
+#, fuzzy
+msgid "Connectivity"
+msgstr "подключение"
 
-#: templates/gear/lens_includes/specs.html:155
-msgid "Working distance"
-msgstr "Рабочая дистанция"
+#: templates/gear/compare/camera_comparison.html:804
+msgid "Battery life"
+msgstr ""
 
-#: templates/gear/lens_includes/specs.html:156
-msgid "Max magnification"
-msgstr "Максимальное увеличение"
+#: templates/gear/compare/camera_comparison.html:804
+msgid "shots"
+msgstr ""
 
-#: templates/gear/lens_includes/specs.html:161
-msgid "Lens viewing angles"
-msgstr "Углы обзора объектива"
+#: templates/gear/compare/camera_comparison.html:818
+msgid "Battery grip"
+msgstr ""
 
-#: templates/gear/lens_includes/specs.html:163
-msgid "Angle of view wide"
-msgstr "Широкий угол обзора"
+#: templates/gear/compare/camera_comparison.html:825
+msgid "AC adapter"
+msgstr ""
 
-#: templates/gear/lens_includes/specs.html:164
-msgid "Angle of view tele"
-msgstr "Угол обзора в теле-режиме"
-
-#: templates/gear/lens_includes/specs.html:166
-msgid "Angle of view"
-msgstr "Углы обзора"
-
-#: templates/gear/lens_includes/specs.html:172
-msgid "Accessories"
-msgstr "Аксессуары"
-
-#: templates/gear/lens_includes/specs.html:173
-msgid "Hood model"
-msgstr "Модель бленды"
-
-#: templates/gear/lens_includes/specs.html:175
-msgid "Hood included"
-msgstr "Бленда в комплекте"
-
-#: templates/gear/lens_includes/specs.html:181
-msgid "Tripod collar included"
-msgstr "Штативное кольцо/лапка"
-
-#: templates/gear/lens_includes/specs.html:187
-msgid "Tripod collar removable"
-msgstr "Штативное кольцо/лапка съемная"
-
-#: templates/gear/lens_includes/specs.html:193
-msgid "Case included"
-msgstr "Кейс в комплекте"
-
-#: templates/gear/lens_includes/specs.html:202
-msgid "Scope of delivery"
-msgstr "Комплектация"
-
-#: templates/gear/lens_includes/specs.html:203
-msgid "Supplied accessories"
-msgstr "Прилагаемые аксессуары"
-
-#: templates/gear/lens_includes/specs.html:208
+#: templates/gear/compare/camera_comparison.html:835
+#: templates/gear/compare/lens_comparison.html:484
+#: templates/gear/lens_includes/specs_lens.html:232
 msgid "Additionally"
 msgstr "Дополнительно"
 
-#: templates/gear/lens_includes/specs.html:216
+#: templates/gear/compare/camera_comparison.html:847
+msgid "Operating environment"
+msgstr ""
+
+#: templates/gear/compare/camera_comparison.html:854
+msgid "Tripod socket"
+msgstr ""
+
+#: templates/gear/compare/camera_comparison.html:861
+#: templates/gear/compare/lens_comparison.html:464
+#: templates/gear/lens_includes/specs_lens.html:227
+msgid "Supplied accessories"
+msgstr "Прилагаемые аксессуары"
+
+#: templates/gear/compare/compare_includes/lenses_list.html:2
+#: templates/gear/compare/compare_includes/lenses_list.html:18
+#: templates/gear/compare/comparison_lists.html:20
+#: templates/gear/compare/lens_comparison.html:5
+#: templates/gear/compare/lens_comparison.html:13
+msgid "Lens Comparison"
+msgstr "Сравнение объективов"
+
+#: templates/gear/compare/comparison_lists.html:22
+#: templates/gear/compare/lens_comparison.html:17
+msgid "There are no lenses to compare, add a couple or more!"
+msgstr "Здесь нет линз для сравнения, добавьте пару или больше!"
+
+#: templates/gear/compare/lens_comparison.html:76
+#: templates/gear/lens_includes/specs_lens.html:23
+#: templates/tools/calculator_fov.html:94
+#: templates/tools/exposure_equivalence.html:70
+msgid "Focal length"
+msgstr "Фокусное расстояние"
+
+#: templates/gear/compare/lens_comparison.html:89
+#: templates/gear/compare/lens_comparison.html:169
+#: templates/gear/lens_includes/specs_lens.html:72
+#: templates/tools/exposure_equivalence.html:77
+msgid "Aperture"
+msgstr "Диафрагма"
+
+#: templates/gear/compare/lens_comparison.html:102
+#: templates/gear/lens_includes/specs_lens.html:47
+msgid "Lens Type"
+msgstr "Тип объектива"
+
+#: templates/gear/compare/lens_comparison.html:109
+#: templates/gear/lens_includes/specs_lens.html:51
+msgid "Construction"
+msgstr "Конструкция"
+
+#: templates/gear/compare/lens_comparison.html:116
+#: templates/gear/lens_includes/specs_lens.html:66
+msgid "Sensor coverage format"
+msgstr "Формат покрытия матрицы"
+
+#: templates/gear/compare/lens_comparison.html:145
+#: templates/gear/lens_includes/specs_lens.html:59
+msgid "Length"
+msgstr "Длинна"
+
+#: templates/gear/compare/lens_comparison.html:152
+#: templates/gear/lens_includes/specs_lens.html:60
+msgid "Diameter"
+msgstr "Диаметр"
+
+#: templates/gear/compare/lens_comparison.html:174
+#: templates/gear/lens_includes/specs_lens.html:73
+msgid "Minimum aperture (mix f-number)"
+msgstr "Минимальная диафрагма (mix f-number)"
+
+#: templates/gear/compare/lens_comparison.html:181
+#: templates/gear/lens_includes/specs_lens.html:74
+msgid "Number of diaphragm blades"
+msgstr "Кол-во лепестков диафрагмы"
+
+#: templates/gear/compare/lens_comparison.html:188
+#: templates/gear/lens_includes/specs_lens.html:76
+msgid "Type of aperture"
+msgstr "Тип диафрагмы"
+
+#: templates/gear/compare/lens_comparison.html:195
+#: templates/gear/lens_includes/specs_lens.html:80
+msgid "Rounding of diaphragm blades"
+msgstr "Скругление лепестков диафрагмы"
+
+#: templates/gear/compare/lens_comparison.html:205
+#: templates/gear/lens_includes/specs_lens.html:89
+msgid "Filters"
+msgstr "Фильтры"
+
+#: templates/gear/compare/lens_comparison.html:210
+#: templates/gear/lens_includes/specs_lens.html:90
+msgid "Filter size"
+msgstr "Размер фильтра"
+
+#: templates/gear/compare/lens_comparison.html:217
+#: templates/gear/lens_includes/specs_lens.html:92
+msgid "Supports front filters"
+msgstr "Поддерживает фронтальные фильтры"
+
+#: templates/gear/compare/lens_comparison.html:224
+#: templates/gear/lens_includes/specs_lens.html:98
+msgid "Rear filter holder"
+msgstr "Задний держатель фильтра"
+
+#: templates/gear/compare/lens_comparison.html:231
+#: templates/gear/lens_includes/specs_lens.html:104
+msgid "Filter mount type"
+msgstr "Тип крепления фильтра"
+
+#: templates/gear/compare/lens_comparison.html:244
+#: templates/gear/lens_includes/specs_lens.html:111
+msgid "Focusing"
+msgstr "Фокусировка"
+
+#: templates/gear/compare/lens_comparison.html:249
+#: templates/gear/lens_includes/specs_lens.html:113
+msgid "Focus type"
+msgstr "Тип фокусировки"
+
+#: templates/gear/compare/lens_comparison.html:263
+#: templates/gear/lens_includes/specs_lens.html:123
+msgid "Full time manual focus"
+msgstr "Постоянная ручная фокусировка"
+
+#: templates/gear/compare/lens_comparison.html:270
+#: templates/gear/lens_includes/specs_lens.html:128
+msgid "Min focus distance"
+msgstr "Минимальное расстояние фокусировки"
+
+#: templates/gear/compare/lens_comparison.html:277
+#: templates/gear/lens_includes/specs_lens.html:130
+msgid "Autofocus motor type"
+msgstr "Тип двигателя автофокусировки"
+
+#: templates/gear/compare/lens_comparison.html:284
+#: templates/gear/lens_includes/specs_lens.html:133
+msgid "Brand name autofocus"
+msgstr "Брендовое название автофокуса"
+
+#: templates/gear/compare/lens_comparison.html:299
+#: templates/gear/lens_includes/specs_lens.html:140
+msgid "Image stabilization"
+msgstr "Стабилизация изображения"
+
+#: templates/gear/compare/lens_comparison.html:306
+#: templates/gear/lens_includes/specs_lens.html:145
+msgid "Stabilization name"
+msgstr "Название системы стабилизации"
+
+#: templates/gear/compare/lens_comparison.html:323
+#: templates/gear/lens_includes/specs_lens.html:151
+msgid "Zoom"
+msgstr "Зум"
+
+#: templates/gear/compare/lens_comparison.html:328
+#: templates/gear/lens_includes/specs_lens.html:153
+msgid "Zoom type"
+msgstr "Тип зума"
+
+#: templates/gear/compare/lens_comparison.html:335
+#: templates/gear/lens_includes/specs_lens.html:157
+msgid "Internal zoom"
+msgstr "Внутренний зум"
+
+#: templates/gear/compare/lens_comparison.html:346
+#: templates/gear/lens_includes/specs_lens.html:163
+msgid "Zoom lock"
+msgstr "Фиксатор зума"
+
+#: templates/gear/compare/lens_comparison.html:359
+#: templates/gear/lens_includes/specs_lens.html:172
+msgid "Macro opportunities"
+msgstr "Макро-возможности"
+
+#: templates/gear/compare/lens_comparison.html:364
+#: templates/gear/lens_includes/specs_lens.html:174
+msgid "Macro lens"
+msgstr "Макро объектив"
+
+#: templates/gear/compare/lens_comparison.html:371
+#: templates/gear/lens_includes/specs_lens.html:180
+msgid "Max magnification"
+msgstr "Максимальное увеличение"
+
+#: templates/gear/compare/lens_comparison.html:381
+#: templates/gear/lens_includes/specs_lens.html:185
+msgid "Lens viewing angles"
+msgstr "Углы обзора объектива"
+
+#: templates/gear/compare/lens_comparison.html:395
+#: templates/gear/lens_includes/specs_lens.html:187
+msgid "Angle of view wide"
+msgstr "Широкий угол обзора"
+
+#: templates/gear/compare/lens_comparison.html:402
+#: templates/gear/lens_includes/specs_lens.html:188
+msgid "Angle of view tele"
+msgstr "Угол обзора в теле-режиме"
+
+#: templates/gear/compare/lens_comparison.html:411
+#: templates/gear/lens_includes/specs_lens.html:190
+msgid "Angle of view"
+msgstr "Углы обзора"
+
+#: templates/gear/compare/lens_comparison.html:423
+#: templates/gear/lens_includes/specs_lens.html:196
+msgid "Accessories"
+msgstr "Аксессуары"
+
+#: templates/gear/compare/lens_comparison.html:428
+#: templates/gear/lens_includes/specs_lens.html:197
+msgid "Hood model"
+msgstr "Модель бленды"
+
+#: templates/gear/compare/lens_comparison.html:435
+#: templates/gear/lens_includes/specs_lens.html:199
+msgid "Hood included"
+msgstr "Бленда в комплекте"
+
+#: templates/gear/compare/lens_comparison.html:442
+#: templates/gear/lens_includes/specs_lens.html:205
+msgid "Tripod collar included"
+msgstr "Штативное кольцо/лапка"
+
+#: templates/gear/compare/lens_comparison.html:449
+#: templates/gear/lens_includes/specs_lens.html:211
+msgid "Tripod collar removable"
+msgstr "Штативное кольцо/лапка съемная"
+
+#: templates/gear/compare/lens_comparison.html:456
+#: templates/gear/lens_includes/specs_lens.html:217
+msgid "Case included"
+msgstr "Кейс в комплекте"
+
+#: templates/gear/compare/lens_comparison.html:496
+#: templates/gear/lens_includes/specs_lens.html:240
 msgid "Dust moisture resistant"
 msgstr "Пыле и влагостойкий"
 
-#: templates/gear/lens_includes/specs.html:222
+#: templates/gear/compare/lens_comparison.html:503
+#: templates/gear/lens_includes/specs_lens.html:246
 msgid "Fluorine_coating"
 msgstr "Фторсодержащее покрытие"
 
-#: templates/gear/lens_includes/specs.html:232
+#: templates/gear/lens_includes/specs_lens.html:20
+msgid "Minimum focal length"
+msgstr "Минимальное фокусное расстояние"
+
+#: templates/gear/lens_includes/specs_lens.html:21
+msgid "Maximum focal length"
+msgstr "Максимальное фокусное расстояние"
+
+#: templates/gear/lens_includes/specs_lens.html:29
+msgid "Minimum aperture (max f-number)"
+msgstr "Минимальная диафрагма (max f-number)"
+
+#: templates/gear/lens_includes/specs_lens.html:30
+msgid "Maximum aperture (max f-number)"
+msgstr "Максимальная диафрагма (max f-number)"
+
+#: templates/gear/lens_includes/specs_lens.html:32
+msgid "Aperture (max f-number)"
+msgstr "Диафрагма (max f-number)"
+
+#: templates/gear/lens_includes/specs_lens.html:45
+msgid "Lens design and type"
+msgstr "Конструкция и тип объектива"
+
+#: templates/gear/lens_includes/specs_lens.html:82
+#: templates/gear/lens_includes/specs_lens.html:94
+#: templates/gear/lens_includes/specs_lens.html:100
+#: templates/gear/lens_includes/specs_lens.html:119
+#: templates/gear/lens_includes/specs_lens.html:125
+#: templates/gear/lens_includes/specs_lens.html:142
+#: templates/gear/lens_includes/specs_lens.html:159
+#: templates/gear/lens_includes/specs_lens.html:165
+#: templates/gear/lens_includes/specs_lens.html:176
+#: templates/gear/lens_includes/specs_lens.html:201
+#: templates/gear/lens_includes/specs_lens.html:207
+#: templates/gear/lens_includes/specs_lens.html:213
+#: templates/gear/lens_includes/specs_lens.html:219
+#: templates/gear/lens_includes/specs_lens.html:236
+#: templates/gear/lens_includes/specs_lens.html:242
+#: templates/gear/lens_includes/specs_lens.html:248
+#: templates/gear/macros/common.html:8
+msgid "Yes"
+msgstr "Да"
+
+#: templates/gear/lens_includes/specs_lens.html:82
+#: templates/gear/lens_includes/specs_lens.html:94
+#: templates/gear/lens_includes/specs_lens.html:100
+#: templates/gear/lens_includes/specs_lens.html:119
+#: templates/gear/lens_includes/specs_lens.html:125
+#: templates/gear/lens_includes/specs_lens.html:142
+#: templates/gear/lens_includes/specs_lens.html:159
+#: templates/gear/lens_includes/specs_lens.html:165
+#: templates/gear/lens_includes/specs_lens.html:176
+#: templates/gear/lens_includes/specs_lens.html:201
+#: templates/gear/lens_includes/specs_lens.html:207
+#: templates/gear/lens_includes/specs_lens.html:213
+#: templates/gear/lens_includes/specs_lens.html:219
+#: templates/gear/lens_includes/specs_lens.html:236
+#: templates/gear/lens_includes/specs_lens.html:242
+#: templates/gear/lens_includes/specs_lens.html:248
+#: templates/gear/macros/common.html:10
+msgid "No"
+msgstr "Нет"
+
+#: templates/gear/lens_includes/specs_lens.html:179
+msgid "Working distance"
+msgstr "Рабочая дистанция"
+
+#: templates/gear/lens_includes/specs_lens.html:226
+msgid "Scope of delivery"
+msgstr "Комплектация"
+
+#: templates/gear/lens_includes/specs_lens.html:257
 msgid "Compatible teleconverters"
 msgstr "Совместимые телеконверторы"
 
-#: templates/gear/lens_includes/specs.html:242
+#: templates/gear/lens_includes/specs_lens.html:267
 msgid "Compatible cameras"
 msgstr "Совместимые камеры"
 
-#: templates/gear/lens_includes/specs.html:250
+#: templates/gear/lens_includes/specs_lens.html:275
 msgid "connect"
 msgstr "подключение"
 
-#: templates/gear/lens_includes/specs.html:251
+#: templates/gear/lens_includes/specs_lens.html:276
 msgid "Direct"
 msgstr "прямое"
 
-#: templates/gear/lens_includes/specs.html:251
+#: templates/gear/lens_includes/specs_lens.html:276
 msgid "With convertor"
 msgstr "через переходник"
 
-#: templates/gear/lens_includes/specs.html:257
-msgid "Reviews/Tests"
-msgstr "Обзоры/тесты"
+#: templates/gear/macros/common.html:6
+msgid "No data"
+msgstr ""
+
+#: templates/gear/macros/macros_camera_specs.html:5
+msgid "Photo"
+msgstr ""
+
+#: templates/gear/macros/macros_camera_specs.html:7
+msgid "Photo and video"
+msgstr ""
+
+#: templates/gear/macros/macros_camera_specs.html:8
+msgid "Cinema"
+msgstr ""
+
+#: templates/gear/macros/macros_camera_specs.html:9
+#: templates/gear/macros/macros_camera_specs.html:26
+#: templates/gear/macros/macros_camera_specs.html:37
+#: templates/gear/macros/macros_camera_specs.html:58
+#: templates/gear/macros/macros_camera_specs.html:73
+#: templates/gear/macros/macros_camera_specs.html:88
+#: templates/gear/macros/macros_camera_specs.html:105
+#: templates/gear/macros/macros_camera_specs.html:127
+#: templates/gear/macros/macros_lens_specs.html:70
+#: templates/gear/macros/macros_lens_specs.html:87
+msgid "Other"
+msgstr ""
+
+#: templates/gear/macros/macros_camera_specs.html:17
+#, fuzzy
+msgid "Mirrorless"
+msgstr "Макро объектив"
+
+#: templates/gear/macros/macros_camera_specs.html:18
+msgid "DSLR"
+msgstr ""
+
+#: templates/gear/macros/macros_camera_specs.html:19
+#: templates/gear/macros/macros_camera_specs.html:86
+msgid "Rangefinder"
+msgstr ""
+
+#: templates/gear/macros/macros_camera_specs.html:20
+msgid "Compact"
+msgstr ""
+
+#: templates/gear/macros/macros_camera_specs.html:21
+msgid "Bridge"
+msgstr ""
+
+#: templates/gear/macros/macros_camera_specs.html:22
+#, fuzzy
+msgid "Action camera"
+msgstr "Совместимые камеры"
+
+#: templates/gear/macros/macros_camera_specs.html:23
+#: templates/gear/macros/macros_camera_specs.html:52
+msgid "Medium format"
+msgstr ""
+
+#: templates/gear/macros/macros_camera_specs.html:24
+#: templates/gear/macros/macros_camera_specs.html:53
+msgid "Large format"
+msgstr ""
+
+#: templates/gear/macros/macros_camera_specs.html:25
+#, fuzzy
+msgid "Cinema camera"
+msgstr "Совместимые камеры"
+
+#: templates/gear/macros/macros_camera_specs.html:34
+msgid "Digital"
+msgstr ""
+
+#: templates/gear/macros/macros_camera_specs.html:35
+msgid "Film"
+msgstr ""
+
+#: templates/gear/macros/macros_camera_specs.html:36
+msgid "Instant film"
+msgstr ""
+
+#: templates/gear/macros/macros_camera_specs.html:47
+msgid "Full frame"
+msgstr ""
+
+#: templates/gear/macros/macros_camera_specs.html:48
+msgid "APS-C"
+msgstr ""
+
+#: templates/gear/macros/macros_camera_specs.html:49
+msgid "APS-H"
+msgstr ""
+
+#: templates/gear/macros/macros_camera_specs.html:50
+msgid "Four Thirds"
+msgstr ""
+
+#: templates/gear/macros/macros_camera_specs.html:51
+msgid "Micro Four Thirds"
+msgstr ""
+
+#: templates/gear/macros/macros_camera_specs.html:54
+msgid "1-inch"
+msgstr ""
+
+#: templates/gear/macros/macros_camera_specs.html:55
+msgid "2/3-inch"
+msgstr ""
+
+#: templates/gear/macros/macros_camera_specs.html:56
+msgid "1/2-inch"
+msgstr ""
+
+#: templates/gear/macros/macros_camera_specs.html:57
+msgid "1/3-inch"
+msgstr ""
+
+#: templates/gear/macros/macros_camera_specs.html:66
+msgid "CMOS"
+msgstr ""
+
+#: templates/gear/macros/macros_camera_specs.html:67
+msgid "BSI CMOS"
+msgstr ""
+
+#: templates/gear/macros/macros_camera_specs.html:68
+msgid "Stacked CMOS"
+msgstr ""
+
+#: templates/gear/macros/macros_camera_specs.html:69
+msgid "CCD"
+msgstr ""
+
+#: templates/gear/macros/macros_camera_specs.html:70
+msgid "Live MOS"
+msgstr ""
+
+#: templates/gear/macros/macros_camera_specs.html:71
+msgid "Foveon"
+msgstr ""
+
+#: templates/gear/macros/macros_camera_specs.html:72
+msgid "X-Trans"
+msgstr ""
+
+#: templates/gear/macros/macros_camera_specs.html:83
+#: templates/gear/macros/macros_lens_specs.html:38
+msgid "Electronic"
+msgstr ""
+
+#: templates/gear/macros/macros_camera_specs.html:84
+msgid "Optical"
+msgstr ""
+
+#: templates/gear/macros/macros_camera_specs.html:85
+msgid "Hybrid"
+msgstr ""
+
+#: templates/gear/macros/macros_camera_specs.html:87
+#: templates/gear/macros/macros_lens_specs.html:86
+#, fuzzy
+msgid "None"
+msgstr "Нет"
+
+#: templates/gear/macros/macros_camera_specs.html:98
+msgid "TFT LCD"
+msgstr ""
+
+#: templates/gear/macros/macros_camera_specs.html:99
+msgid "LCD"
+msgstr ""
+
+#: templates/gear/macros/macros_camera_specs.html:100
+msgid "OLED"
+msgstr ""
+
+#: templates/gear/macros/macros_camera_specs.html:101
+msgid "AMOLED"
+msgstr ""
+
+#: templates/gear/macros/macros_camera_specs.html:102
+msgid "Vari-angle"
+msgstr ""
+
+#: templates/gear/macros/macros_camera_specs.html:103
+#, fuzzy
+msgid "Tilting"
+msgstr "Стабилизация"
+
+#: templates/gear/macros/macros_camera_specs.html:104
+msgid "Fixed"
+msgstr ""
+
+#: templates/gear/macros/macros_camera_specs.html:115
+msgid "SD"
+msgstr ""
+
+#: templates/gear/macros/macros_camera_specs.html:116
+msgid "SDHC"
+msgstr ""
+
+#: templates/gear/macros/macros_camera_specs.html:117
+msgid "SDXC"
+msgstr ""
+
+#: templates/gear/macros/macros_camera_specs.html:118
+msgid "SD UHS-II"
+msgstr ""
+
+#: templates/gear/macros/macros_camera_specs.html:119
+msgid "microSD"
+msgstr ""
+
+#: templates/gear/macros/macros_camera_specs.html:120
+#, fuzzy
+msgid "CompactFlash"
+msgstr "Совместимые камеры"
+
+#: templates/gear/macros/macros_camera_specs.html:121
+msgid "CFexpress Type A"
+msgstr ""
+
+#: templates/gear/macros/macros_camera_specs.html:122
+msgid "CFexpress Type B"
+msgstr ""
+
+#: templates/gear/macros/macros_camera_specs.html:123
+msgid "CFast"
+msgstr ""
+
+#: templates/gear/macros/macros_camera_specs.html:124
+msgid "XQD"
+msgstr ""
+
+#: templates/gear/macros/macros_camera_specs.html:125
+msgid "Memory Stick"
+msgstr ""
+
+#: templates/gear/macros/macros_camera_specs.html:126
+#, fuzzy
+msgid "Internal storage"
+msgstr "Внутренний зум"
+
+#: templates/gear/macros/macros_lens_specs.html:5
+msgid "Body cap lens"
+msgstr ""
+
+#: templates/gear/macros/macros_lens_specs.html:6
+#, fuzzy
+msgid "Cine"
+msgstr "Главная"
+
+#: templates/gear/macros/macros_lens_specs.html:7
+#, fuzzy
+msgid "Fisheye"
+msgstr "Схема"
+
+#: templates/gear/macros/macros_lens_specs.html:8
+#, fuzzy
+msgid "Macro"
+msgstr "Макро объектив"
+
+#: templates/gear/macros/macros_lens_specs.html:9
+#, fuzzy
+msgid "Macro probe"
+msgstr "Макро объектив"
+
+#: templates/gear/macros/macros_lens_specs.html:10
+msgid "Pancake"
+msgstr ""
+
+#: templates/gear/macros/macros_lens_specs.html:11
+msgid "Portrait"
+msgstr ""
+
+#: templates/gear/macros/macros_lens_specs.html:12
+#: templates/gear/macros/macros_lens_specs.html:98
+#, fuzzy
+msgid "Power zoom"
+msgstr "Внутренний зум"
+
+#: templates/gear/macros/macros_lens_specs.html:13
+#, fuzzy
+msgid "Soft focus"
+msgstr "Автофокус"
+
+#: templates/gear/macros/macros_lens_specs.html:14
+msgid "Standard"
+msgstr ""
+
+#: templates/gear/macros/macros_lens_specs.html:15
+msgid "Super Telephoto"
+msgstr ""
+
+#: templates/gear/macros/macros_lens_specs.html:16
+#, fuzzy
+msgid "Thermal lens"
+msgstr "Выберите объектив"
+
+#: templates/gear/macros/macros_lens_specs.html:17
+msgid "Tilt shift"
+msgstr ""
+
+#: templates/gear/macros/macros_lens_specs.html:18
+msgid "Trans Focus Defocus"
+msgstr ""
+
+#: templates/gear/macros/macros_lens_specs.html:19
+msgid "Wide angle"
+msgstr ""
+
+#: templates/gear/macros/macros_lens_specs.html:28
+#, fuzzy
+msgid "Zoom Lens"
+msgstr "Тип зума"
+
+#: templates/gear/macros/macros_lens_specs.html:29
+#, fuzzy
+msgid "Prime Lens"
+msgstr "Макро объектив"
+
+#: templates/gear/macros/macros_lens_specs.html:39
+msgid "Mechanical"
+msgstr ""
+
+#: templates/gear/macros/macros_lens_specs.html:40
+msgid "Manual"
+msgstr ""
+
+#: templates/gear/macros/macros_lens_specs.html:41
+msgid "Camera Controlled"
+msgstr ""
+
+#: templates/gear/macros/macros_lens_specs.html:50
+msgid "Screw in"
+msgstr ""
+
+#: templates/gear/macros/macros_lens_specs.html:51
+msgid "Drop in"
+msgstr ""
+
+#: templates/gear/macros/macros_lens_specs.html:52
+msgid "Rear Gel"
+msgstr ""
+
+#: templates/gear/macros/macros_lens_specs.html:53
+#, fuzzy
+msgid "None Filter"
+msgstr "Фильтры"
+
+#: templates/gear/macros/macros_lens_specs.html:62
+#, fuzzy
+msgid "Internal"
+msgstr "Внутренний зум"
+
+#: templates/gear/macros/macros_lens_specs.html:63
+msgid "Front element/group focusing"
+msgstr ""
+
+#: templates/gear/macros/macros_lens_specs.html:64
+msgid "Rear group focusing"
+msgstr ""
+
+#: templates/gear/macros/macros_lens_specs.html:65
+#, fuzzy
+msgid "Unit focusing"
+msgstr "Фокусировка"
+
+#: templates/gear/macros/macros_lens_specs.html:66
+msgid "Floating focusing system"
+msgstr ""
+
+#: templates/gear/macros/macros_lens_specs.html:67
+#, fuzzy
+msgid "Extending focusing"
+msgstr "Фокусировка"
+
+#: templates/gear/macros/macros_lens_specs.html:68
+msgid "Rotating front element"
+msgstr ""
+
+#: templates/gear/macros/macros_lens_specs.html:69
+msgid "Fixed focus"
+msgstr ""
+
+#: templates/gear/macros/macros_lens_specs.html:79
+msgid "Stepper"
+msgstr ""
+
+#: templates/gear/macros/macros_lens_specs.html:80
+msgid "Ultrasonic"
+msgstr ""
+
+#: templates/gear/macros/macros_lens_specs.html:81
+msgid "Linear"
+msgstr ""
+
+#: templates/gear/macros/macros_lens_specs.html:82
+msgid "Voice coil"
+msgstr ""
+
+#: templates/gear/macros/macros_lens_specs.html:83
+msgid "Piezo"
+msgstr ""
+
+#: templates/gear/macros/macros_lens_specs.html:84
+msgid "DC"
+msgstr ""
+
+#: templates/gear/macros/macros_lens_specs.html:85
+msgid "Screw drive"
+msgstr ""
+
+#: templates/gear/macros/macros_lens_specs.html:96
+msgid "Rotary"
+msgstr ""
+
+#: templates/gear/macros/macros_lens_specs.html:97
+msgid "Push-pull"
+msgstr ""
+
+#: templates/gear/macros/macros_lens_specs.html:99
+#, fuzzy
+msgid "Non-zoom"
+msgstr "Зум"
 
 #: templates/includes/footer.html:5
 msgid "Language"
@@ -496,15 +1591,18 @@ msgstr "Выберите фокусное расстояние"
 #: templates/tools/calculator_fov.html:3 templates/tools/calculator_fov.html:10
 #: templates/tools/calculator_fov.html:13
 #: templates/tools/calculator_fov.html:66
+#: templates/tools/exposure_equivalence.html:35
 msgid "Calculate"
 msgstr "Вычислять"
 
 #: templates/tools/calculator_fov.html:23
 #: templates/tools/calculator_fov.html:86
+#: templates/tools/macros/exposure_equivalence_macros.html:25
 msgid "Camera"
 msgstr "Камера"
 
 #: templates/tools/calculator_fov.html:32
+#: templates/tools/macros/exposure_equivalence_macros.html:31
 msgid "Select a camera"
 msgstr "Выберите камеру"
 
@@ -544,9 +1642,158 @@ msgstr "Высота кадра"
 msgid "Enter the data and click count"
 msgstr "Введите данные и нажмите кнопку подсчитать"
 
-#: templates/tools/tools_list.html:13
+#: templates/tools/exposure_equivalence.html:4
+#: templates/tools/exposure_equivalence.html:14
+#: templates/tools/tools_list.html:15
+msgid "Equivalent exposure calculator"
+msgstr ""
+
+#: templates/tools/exposure_equivalence.html:11
+msgid "Equivalent exposure"
+msgstr ""
+
+#: templates/tools/exposure_equivalence.html:17
+msgid ""
+"Compare shooting settings of 2–3 cameras. The tool shows two independent "
+"results: the actual EV difference between the entered settings (sensor "
+"size does not matter) and equivalent settings for a different sensor size"
+" (same field of view, depth of field, motion blur and total light)."
+msgstr ""
+
+#: templates/tools/exposure_equivalence.html:29
+#: templates/tools/exposure_equivalence.html:50
+#, fuzzy
+msgid "Reference camera"
+msgstr "Выберите камеру"
+
+#: templates/tools/exposure_equivalence.html:30
+#, fuzzy
+msgid "Camera 1"
+msgstr "Камера"
+
+#: templates/tools/exposure_equivalence.html:31
+#, fuzzy
+msgid "Camera 2"
+msgstr "Камера"
+
+#: templates/tools/exposure_equivalence.html:54
+#, fuzzy
+msgid "Target camera"
+msgstr "Выберите камеру"
+
+#: templates/tools/exposure_equivalence.html:65
+msgid ""
+"Compares only aperture, shutter speed and ISO. Sensor size is not taken "
+"into account."
+msgstr ""
+
+#: templates/tools/exposure_equivalence.html:84
+#: templates/tools/macros/exposure_equivalence_macros.html:69
+msgid "Shutter speed"
+msgstr ""
+
+#: templates/tools/exposure_equivalence.html:107
+msgid "Exposure difference"
+msgstr ""
+
+#: templates/tools/exposure_equivalence.html:108
+msgid "Initial value"
+msgstr ""
+
+#: templates/tools/exposure_equivalence.html:119
+msgid "Equivalent settings for this sensor"
+msgstr ""
+
+#: templates/tools/exposure_equivalence.html:127
+msgid "Reference crop factor"
+msgstr ""
+
+#: templates/tools/exposure_equivalence.html:135
+#, fuzzy
+msgid "Sensor ratio"
+msgstr "Датчик"
+
+#: templates/tools/exposure_equivalence.html:144
+#, fuzzy
+msgid "Equivalent focal length"
+msgstr "Выберите фокусное расстояние"
+
+#: templates/tools/exposure_equivalence.html:153
+msgid "Equivalent aperture"
+msgstr ""
+
+#: templates/tools/exposure_equivalence.html:162
+msgid "Shutter speed (unchanged)"
+msgstr ""
+
+#: templates/tools/exposure_equivalence.html:171
+#, fuzzy
+msgid "Equivalent ISO"
+msgstr "Оборудование"
+
+#: templates/tools/exposure_equivalence.html:182
+msgid ""
+"These settings keep the same field of view, depth of field, motion blur "
+"and total amount of light (≈ same noise) as the reference camera. This is"
+" a different concept from equal EV."
+msgstr ""
+
+#: templates/tools/tools_list.html:14
 msgid "Calculator"
 msgstr "Калькулятор"
+
+#: templates/tools/macros/exposure_equivalence_macros.html:9
+msgid "Exposure matches"
+msgstr ""
+
+#: templates/tools/macros/exposure_equivalence_macros.html:11
+msgid "Exposure is darker by"
+msgstr ""
+
+#: templates/tools/macros/exposure_equivalence_macros.html:11
+#: templates/tools/macros/exposure_equivalence_macros.html:13
+#, fuzzy
+msgid "stops"
+msgstr "Инструменты"
+
+#: templates/tools/macros/exposure_equivalence_macros.html:13
+msgid "Exposure is lighter by"
+msgstr ""
+
+#: templates/tools/macros/exposure_equivalence_macros.html:21
+#, fuzzy
+msgid "optional"
+msgstr "Дополнительно"
+
+#: templates/tools/macros/exposure_equivalence_macros.html:35
+#, fuzzy
+msgid "no sensor size"
+msgstr "Датчик"
+
+#: templates/tools/macros/exposure_equivalence_macros.html:42
+#, fuzzy
+msgid "Focal length, mm"
+msgstr "Фокусное расстояние"
+
+#: templates/tools/macros/exposure_equivalence_macros.html:57
+#, fuzzy
+msgid "Aperture, f/"
+msgstr "Диафрагма"
+
+#: templates/tools/macros/exposure_equivalence_macros.html:59
+#, fuzzy
+msgid "Select a aperture"
+msgstr "Выберите камеру"
+
+#: templates/tools/macros/exposure_equivalence_macros.html:71
+#, fuzzy
+msgid "Select a shutter"
+msgstr "Выберите камеру"
+
+#: templates/tools/macros/exposure_equivalence_macros.html:83
+#, fuzzy
+msgid "Select a iso"
+msgstr "Выберите камеру"
 
 #~ msgid "via"
 #~ msgstr "через"

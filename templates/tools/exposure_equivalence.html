@@ -1,5 +1,5 @@
 {% extends "base_template.html" %}
-{% import "tools/macros/tool_macros.html" as tool_macros with context %}
+{% import "tools/macros/exposure_equivalence_macros.html" as macros with context %}
 {% block title %}
 {{ _("Equivalent exposure calculator") }}
 {% endblock %}
@@ -23,89 +23,12 @@
   </div>
 {% endif %}
 
-{% macro camera_block(prefix, title, required) %}
-  {% set d = data[prefix] if data and prefix in data else {} %}
-  <fieldset class="camera-block">
-    <legend>{{ title }}{% if not required %} ({{ _("optional") }}){% endif %}</legend>
-
-    <div class="form-row">
-        <div class="field">
-            <label for="{{ prefix }}_camera_id">{{ _("Camera") }}</label>
-            <select
-               id="{{ prefix }}_camera_id"
-               name="{{ prefix }}_camera_id"
-               {% if required %}required{% endif %}
-            >
-                <option value="">-- {{ _("Select a camera") }} --</option>
-                {% for camera in cameras %}
-                  <option value="{{ camera.id }}" {% if d.camera_id == camera.id|string %}selected{% endif %}>
-                      {{ camera.name }}
-                      {%- if not camera.spec or camera.spec.crop_factor is none %} — {{ _("no sensor size") }}{% endif %}
-                  </option>
-                {% endfor %}
-            </select>
-        </div>
-
-        <div class="field">
-            <label for="{{ prefix }}_focal_length_mm">{{ _("Focal length, mm") }}</label>
-            <input
-               type="number"
-               step="any"
-               min="0"
-               id="{{ prefix }}_focal_length_mm"
-               name="{{ prefix }}_focal_length_mm"
-               placeholder="50"
-               value="{{ d.focal_length_mm or '' }}"
-               {% if required %}required{% endif %}
-            >
-        </div>
-
-
-			  <div class="field">
-					<label for="{{ prefix }}_aperture">{{ _("Aperture, f/") }}</label>
-			  <select id="{{ prefix }}_aperture" name="{{ prefix }}_aperture" {% if required %}required{% endif %}>
-                <option value="">-- {{ _("Select a aperture") }} --</option>
-                {% for aperture in data.apertures %}
-                  <option value="{{ aperture }}" {% if d.aperture == aperture %}selected{% endif %}>
-                      {{ aperture }}
-                  </option>
-                {% endfor %}
-            </select>
-        </div>
-
-        <div class="field">
-				<label for="{{ prefix }}_shutter">{{ _("Shutter speed") }}</label>
-			  <select id="{{ prefix }}_shutter" name="{{ prefix }}_shutter" {% if required %}required{% endif %}>
-                <option value="">-- {{ _("Select a shutter") }} --</option>
-                {% for shutter in data.shutters %}
-                  <option value="{{ shutter }}" {% if d.shutter == shutter %}selected{% endif %}>
-                      {{ shutter }}
-                  </option>
-                {% endfor %}
-            </select>
-        </div>
-
-			  <div class="field">
-				<label for="{{ prefix }}_iso">ISO</label>
-			  <select id="{{ prefix }}_iso" name="{{ prefix }}_iso" {% if required %}required{% endif %}>
-                <option value="">-- {{ _("Select a iso") }} --</option>
-                {% for iso in data.isos %}
-                  <option value="{{ iso }}" {% if d.iso == iso %}selected{% endif %}>
-                      {{ iso }}
-                  </option>
-                {% endfor %}
-            </select>
-        </div>
-
-    </div>
-  </fieldset>
-{% endmacro %}
 
 <form action="{{ url_for('exposure_submit') }}" method="post">
 
-    {{ camera_block('reference', _("Reference camera"), true) }}
-    {{ camera_block('target_1', _("Camera 1"), true) }}
-    {{ camera_block('target_2', _("Camera 2"), false) }}
+    {{ macros.camera_block('reference', _("Reference camera"), true) }}
+    {{ macros.camera_block('target_1', _("Camera 1"), true) }}
+    {{ macros.camera_block('target_2', _("Camera 2"), false) }}
     <br>
     <!-- submit -->
     <div class="field inline">
@@ -134,6 +57,7 @@
 				</tr>
 			</thead>
 
+			<!-- Параметры референсной и таргет камер. -->
 			<tbody>
 
 			<tr class="test">
@@ -176,7 +100,7 @@
 					{% for t in result.targets %}
 						<td>
 							{{ t.exposure.target_ev|round(2) }}
-							{{ tool_macros.colored_delta(t.exposure.delta_ev) }}
+							{{ macros.colored_delta(t.exposure.delta_ev) }}
 					{% endfor %}
 				</tr>
 				<tr>
@@ -184,10 +108,12 @@
 					<td>{{ _("Initial value") }}</td>
 					{% for t in result.targets %}
 						<td>
-							{{ tool_macros.exposure(t.exposure.direction, t.exposure.stops) }}
+							{{ macros.exposure(t.exposure.direction, t.exposure.stops) }}
 					{% endfor %}
 				</tr>
 
+
+      <!-- "Настройки для эквивалентной экспозиции" -->
 			<tr class="compare-section">
         <th colspan="{{ 4 }}">
           {{ _("Equivalent settings for this sensor") }}
@@ -198,10 +124,10 @@
 			  {% if t.equivalent %}
 			  <tr>
 					<td>{{ _("Crop factor") }}</td>
-					<td>{{ t.equivalent.reference_crop_factor|round(2) }}×</td>
+					<td>{{ _("Reference crop factor") }}: x{{ t.equivalent.reference_crop_factor|round(2) }}</td>
 					{% for t in result.targets %}
 					{% set eq = t.equivalent %}
-						  <td>{{ eq.target_crop_factor|round(2) }}×</td>
+						  <td>x{{ eq.target_crop_factor|round(2) }}</td>
 					{% endfor %}
 				</tr>
 

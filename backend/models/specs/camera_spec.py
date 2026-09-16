@@ -291,23 +291,24 @@ class SpecCamera(
     )  # Сенсорный экран
 
 
+    # todo добавить текстовые для полного списка режимов записи видео через запятую.
 
     # === Видео RAW ===
     raw_video_max_resolution: Mapped[str | None] = mapped_column(
         String(50), nullable=True
-    )  # Макс. разрешение RAW видео
+    )  # Макс. разрешение RAW видео >> 8к
 
     raw_video_max_fps_at_max_resolution: Mapped[int | None] = mapped_column(
         Integer, nullable=True
-    )  # Макс. fps на максимальном разрешении RAW
+    )  # Макс. fps на максимальном разрешении RAW >> 8к - 60к/с
 
     raw_video_max_fps: Mapped[int | None] = mapped_column(
         Integer, nullable=True
-    )  # RAW видео макс. fps
+    )  # RAW видео макс. fps >> 120к/с
 
     raw_video_max_resolution_at_max_fps: Mapped[str | None] = mapped_column(
         String(50), nullable=True
-    )  # Макс. разрешение RAW при макс. fps
+    )  # Макс. разрешение RAW при макс. fps >> 4к
 
     raw_video_max_bitrate_mbps: Mapped[int | None] = mapped_column(
         Integer, nullable=True
@@ -335,33 +336,34 @@ class SpecCamera(
 
 
 
-    # === Видео кодеки ===
+
+    # === Сжатое / кодированное видео ===
     has_log_profile: Mapped[bool | None] = mapped_column(
         Boolean, nullable=True
     )  # Поддержка Log-профилей (S-Log, C-Log, N-Log)
 
     video_codecs: Mapped[str | None] = mapped_column(
         String(200), nullable=True
-    )  # поддерживаемые кодеки
+    )  # Например: H.264, H.265/HEVC, ProRes, AV1
 
     video_max_bit_depth: Mapped[int | None] = mapped_column(
         Integer, nullable=True
-    )  # Максимальная битность RAW видео
+    )  # Максимальная битность кодированного видео
 
     video_max_bitrate_mbps: Mapped[int | None] = mapped_column(
         Integer, nullable=True
-    )  # Максимальный битрейт, Мбит/с
+    )  # Максимальный битрейт кодированного видео, Мбит/с
 
     @property
     def video_max_rate_mb_s(self) -> float | None:
-        """Максимальная скорость потока, МБ/с."""
+        """Максимальная скорость потока кодированного видео, МБ/с."""
         if self.raw_video_max_bitrate_mbps is None:
             return None
 
         return self.raw_video_max_bitrate_mbps / 8
 
 
-
+    # todo добавить bool поля для режимов записи.
 
     # === Хранение данных ===
     card_slots: Mapped[int | None] = mapped_column(
