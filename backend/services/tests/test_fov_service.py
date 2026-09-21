@@ -40,17 +40,28 @@ def make_lens():
 
 
 def make_camera(compatible_lens_ids: list[int] | None = None):
-    compatible_lens_ids = compatible_lens_ids or [10]
+    compatible_lens_ids = (
+        [10] if compatible_lens_ids is None else compatible_lens_ids
+    )
 
-    sensor = SimpleNamespace(id=1, width=36.0, height=24.0)
+    spec = SimpleNamespace(
+        id=1,
+        width=36.0,
+        height=24.0,
+        sensor_format='full_frame',
+    )
+
     return SimpleNamespace(
         id=20,
-        sensor=sensor,
+        spec=spec,
         camera_lenses=[
             make_camera_lens(lens_id)
             for lens_id in compatible_lens_ids
         ],
-        compatible_lenses=[SimpleNamespace(id=lens_id) for lens_id in compatible_lens_ids],
+        compatible_lenses=[
+            SimpleNamespace(id=lens_id)
+            for lens_id in compatible_lens_ids
+        ],
     )
 
 
@@ -190,11 +201,11 @@ async def test_prepare_fov_response_data_returns_success_for_compatible_entities
     lens = make_lens()
     camera = make_camera(compatible_lens_ids=[10])
     input_data = make_input(focal=None, distance=15)
-
-    calculate_mock = AsyncMock()
-    # calculate_fov синхронная функция, поэтому заменяем обычной функцией.
-    def calculate_fov_mock(**kwargs):
-        return {'focal': 70, 'tc': None, 'frame_width_m': 10}
+    expected_result = SimpleNamespace(
+        focal=70,
+        tc=None,
+        frame_width_m=10,
+    )
 
     monkeypatch.setattr(
         'backend.services.fov_service.get_active_lens_with_teleconverters',
@@ -206,7 +217,7 @@ async def test_prepare_fov_response_data_returns_success_for_compatible_entities
     )
     monkeypatch.setattr(
         'backend.services.fov_service.calculate_fov',
-        calculate_fov_mock,
+        lambda **kwargs: expected_result,
     )
 
     result = await prepare_fov_response_data(
@@ -214,22 +225,17 @@ async def test_prepare_fov_response_data_returns_success_for_compatible_entities
         session=AsyncMock(),
     )
 
-    assert result['data']['camera'] is camera
-    assert result['data']['lens'] is lens
-    assert result['data']['sensor'] is camera.sensor
-    assert result['data']['distance'] == 15
-    assert result['data']['lens_list'] == camera.compatible_lenses
-
-    assert result['result'] == {
-        'focal': 70,
-        'tc': None,
-        'frame_width_m': 10,
-    }
-    assert result['focal'] == 70
-    assert result['teleconverter_id'] is None
-    assert result['message'] == 'Расчёт выполнен'
-    assert result['message_type'] == 'success'
-    assert result['teleconverters'] == [
+    assert result.camera is camera
+    assert result.lens is lens
+    assert result.sensor is camera.spec
+    assert result.distance == 15
+    assert result.lens_list == camera.compatible_lenses
+    assert result.result is expected_result
+    assert result.focal == 70
+    assert result.teleconverter_id is None
+    assert result.message == 'Расчёт выполнен'
+    assert result.message_type == 'success'
+    assert result.teleconverters == [
         {'multiplier': 1.4, 'teleconverter_id': 1},
         {'multiplier': 2.0, 'teleconverter_id': 3},
     ]
@@ -252,7 +258,7 @@ async def test_prepare_fov_response_data_returns_warning_for_incompatible_lens(
     )
     monkeypatch.setattr(
         'backend.services.fov_service.calculate_fov',
-        lambda **kwargs: {'focal': 50},
+        lambda **kwargs: SimpleNamespace(focal=50),
     )
 
     result = await prepare_fov_response_data(
@@ -260,8 +266,8 @@ async def test_prepare_fov_response_data_returns_warning_for_incompatible_lens(
         session=AsyncMock(),
     )
 
-    assert result['message'] == WARNING_CAMERA_AND_LENS_INCOMPATIBILITY
-    assert result['message_type'] == 'warning'
+    assert result.message == WARNING_CAMERA_AND_LENS_INCOMPATIBILITY
+    assert result.message_type == 'warning'
 
 
 @pytest.mark.asyncio
@@ -270,11 +276,9 @@ async def test_prepare_fov_response_data_uses_selected_teleconverter(
 ) -> None:
     lens = make_lens()
     camera = make_camera()
-    captured_arguments = {}
+    expected_result = SimpleNamespace(focal=70, tc=1.4)
 
-    def calculate_fov_mock(**kwargs):
-        captured_arguments.update(kwargs)
-        return {'focal': 70, 'tc': 1.4}
+    calculate_fov_mock = Mock(return_value=expected_result)
 
     monkeypatch.setattr(
         'backend.services.fov_service.get_active_lens_with_teleconverters',
@@ -290,17 +294,23 @@ async def test_prepare_fov_response_data_uses_selected_teleconverter(
     )
 
     result = await prepare_fov_response_data(
-        input_data=make_input(focal=50, distance=10, teleconverter_id=1),
+        input_data=make_input(
+            focal=50,
+            distance=10,
+            teleconverter_id=1,
+        ),
         session=AsyncMock(),
     )
 
-    assert captured_arguments == {
-        'sensor': camera.sensor,
-        'focal': 50,
-        'distance': 10,
-        'selected_tc': 1.4,
-    }
-    assert result['teleconverter_id'] == 1
+    calculate_fov_mock.assert_called_once_with(
+        sensor=camera.spec,
+        focal=50,
+        distance=10,
+        selected_tc=1.4,
+    )
+
+    assert result.result is expected_result
+    assert result.teleconverter_id == 1
 
 
 @pytest.mark.asyncio

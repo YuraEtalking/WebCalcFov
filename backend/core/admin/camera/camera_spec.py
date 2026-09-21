@@ -193,15 +193,15 @@ class SpecCameraAdmin(ModelView):
         # === Буфер ===
         IntegerField(
             'buffer_high_efficiency_raw_jpg_frames',
-            label='Буфер HE RAW + JPG, кадров',
+            label='Буфер высокоэффективный RAW + JPG, кадров',
         ),
         IntegerField(
             'buffer_lossless_compressed_raw_frames',
-            label='Буфер lossless compressed RAW, кадров',
+            label='Буфер сжатие без потерь RAW, кадров',
         ),
         IntegerField(
             'buffer_high_efficiency_raw_frames',
-            label='Буфер HE RAW, кадров',
+            label='Буфер высокоэффективный RAW, кадров',
         ),
 
 
@@ -217,11 +217,11 @@ class SpecCameraAdmin(ModelView):
         ),
         BooleanField(
             'has_eye_af',
-            label='AF по глазам / лицу / объектам',
+            label='AF по глазам / лицу',
         ),
         BooleanField(
             'has_animal_af',
-            label='AF по животным / птицам / транспорту',
+            label='AF по животным / птицам',
         ),
         TextAreaField(
             'detected_objects_af',
@@ -275,41 +275,41 @@ class SpecCameraAdmin(ModelView):
         # === RAW-видео ===
         StringField(
             'raw_video_max_resolution',
-            label='Максимальное разрешение RAW-видео',
+            label='RAW видео: Максимальное разрешение',
             help_text='Например для Nikon Z8: макс разрешение 8к',
         ),
         IntegerField(
             'raw_video_max_fps_at_max_resolution',
-            label='Макс. fps RAW при максимальном разрешении',
+            label='RAW видео: Макс. fps при максимальном разрешении',
             help_text='Например для Nikon Z8: при 8к максимально 60к/с',
         ),
         IntegerField(
             'raw_video_max_fps',
-            label='Максимальный fps RAW-видео',
+            label='RAW видео: Максимальный fps',
             help_text='Например для Nikon Z8: максимально 120к/с',
         ),
         StringField(
             'raw_video_max_resolution_at_max_fps',
-            label='Разрешение RAW при максимальном fps',
+            label='RAW видео: Разрешение при максимальном fps',
             help_text='Например для Nikon Z8: 4к при максимальном 120к/с',
         ),
         IntegerField(
             'raw_video_max_bitrate_mbps',
-            label='Максимальный битрейт RAW-видео, Мбит/с',
+            label='RAW видео: Максимальный битрейт, Мбит/с',
             help_text='Например для Nikon Z8: максимальный битрейт 5780 Мбит/с при 8к',
         ),
         IntegerField(
             'raw_video_max_bit_depth',
-            label='Максимальная глубина цвета RAW-видео',
+            label='RAW видео: Максимальная глубина цвета',
             help_text='Например для Nikon Z8: 12бит',
         ),
         BooleanField(
             'has_internal_raw_video',
-            label='Внутренняя запись RAW-видео',
+            label='RAW видео: Запись на карту памяти',
         ),
         BooleanField(
             'has_external_raw_video',
-            label='Внешняя запись RAW-видео',
+            label='RAW видео: Запись на внешнюю память',
         ),
 
 
@@ -394,11 +394,11 @@ class SpecCameraAdmin(ModelView):
         ),
         StringField(
             'battery_grip',
-            label='Модель батарейной ручки.',
+            label='Модель батарейной ручки',
         ),
         StringField(
             'ac_adapter',
-            label='Модель зарядного устройства.',
+            label='Модель зарядного устройства',
         ),
 
 

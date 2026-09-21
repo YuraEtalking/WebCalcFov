@@ -685,111 +685,106 @@ msgstr "Двойное базовое ISO"
 msgid "Electronic shutter minimum speed"
 msgstr "Минимальная выдержка электронного затвора"
 
-# ===========================================================================
 
 #: templates/gear/compare/camera_comparison.html:398
 msgid "Continuous shooting and buffer"
-msgstr ""
+msgstr "Серийная съёмка и буфер памяти"
 
 #: templates/gear/compare/camera_comparison.html:403
 msgid "Mechanical shutter burst speed"
-msgstr ""
+msgstr "Серийная съёмка: механический затвор"
 
 #: templates/gear/compare/camera_comparison.html:410
 msgid "Electronic shutter burst speed"
-msgstr ""
+msgstr "Серийная съёмка: электронный затвор"
 
 #: templates/gear/compare/camera_comparison.html:417
 msgid "JPEG burst speed"
-msgstr ""
+msgstr "Серийная съёмка JPG"
 
 #: templates/gear/compare/camera_comparison.html:424
 msgid "RAW burst speed"
-msgstr ""
+msgstr "Серийная съёмка RAW"
 
 #: templates/gear/compare/camera_comparison.html:431
 msgid "Buffer: High Efficiency RAW + JPEG"
-msgstr ""
+msgstr "Буфер: высокоэффективный RAW + JPG"
 
 #: templates/gear/compare/camera_comparison.html:431
 #: templates/gear/compare/camera_comparison.html:438
 #: templates/gear/compare/camera_comparison.html:445
 msgid "frames"
-msgstr ""
+msgstr "кадров"
 
 #: templates/gear/compare/camera_comparison.html:438
 msgid "Buffer: Lossless Compressed RAW"
-msgstr ""
+msgstr "Буфер: сжатие без потерь RAW"
 
 #: templates/gear/compare/camera_comparison.html:445
 msgid "Buffer: High Efficiency RAW"
-msgstr ""
+msgstr "Буфер: высокоэффективный RAW"
 
 #: templates/gear/compare/camera_comparison.html:474
-#, fuzzy
 msgid "Eye autofocus"
-msgstr "Автофокус"
+msgstr "AF по глазам / лицу"
 
 #: templates/gear/compare/camera_comparison.html:481
-#, fuzzy
 msgid "Animal autofocus"
-msgstr "Брендовое название автофокуса"
+msgstr "AF по животным / птицам"
 
 #: templates/gear/compare/camera_comparison.html:516
 #: templates/gear/compare/camera_comparison.html:552
 msgid "dots"
-msgstr ""
+msgstr "точек"
 
 #: templates/gear/compare/camera_comparison.html:545
 msgid "inches"
-msgstr ""
+msgstr "дюймов"
 
 #: templates/gear/compare/camera_comparison.html:594
 msgid "RAW video fps at maximum resolution"
-msgstr ""
+msgstr "RAW видео: Макс. fps при максимальном разрешении"
 
 #: templates/gear/compare/camera_comparison.html:601
 msgid "Maximum RAW video fps"
-msgstr ""
+msgstr "RAW видео: Максимальный fps"
 
 #: templates/gear/compare/camera_comparison.html:608
 msgid "RAW video resolution at maximum fps"
-msgstr ""
+msgstr "RAW видео: Разрешение при максимальном fps"
 
 #: templates/gear/compare/camera_comparison.html:653
 #: templates/gear/macros/macros_camera_specs.html:6
-#, fuzzy
 msgid "Video"
-msgstr "Главная"
+msgstr "Видео"
 
 #: templates/gear/compare/camera_comparison.html:701
 msgid "Card slots"
-msgstr ""
+msgstr "Количество слотов карт памяти"
 
 #: templates/gear/compare/camera_comparison.html:708
 msgid "Supported card types"
-msgstr ""
+msgstr "Поддерживаемые типы карт памяти"
 
 #: templates/gear/compare/camera_comparison.html:728
-#, fuzzy
 msgid "Connectivity"
-msgstr "подключение"
+msgstr "Интерфейсы"
 
 #: templates/gear/compare/camera_comparison.html:804
 msgid "Battery life"
-msgstr ""
+msgstr "Ресурс аккумулятора"
 
 #: templates/gear/compare/camera_comparison.html:804
 msgid "shots"
-msgstr ""
+msgstr "кадров"
 
 #: templates/gear/compare/camera_comparison.html:818
 msgid "Battery grip"
-msgstr ""
+msgstr "Модель батарейной ручки"
 
 #: templates/gear/compare/camera_comparison.html:825
 msgid "AC adapter"
-msgstr ""
+msgstr "Модель зарядного устройства"
 
 #: templates/gear/compare/camera_comparison.html:835
 #: templates/gear/compare/lens_comparison.html:484
@@ -799,11 +794,11 @@ msgstr "Дополнительно"
 
 #: templates/gear/compare/camera_comparison.html:847
 msgid "Operating environment"
-msgstr ""
+msgstr "Условия эксплуатации"
 
 #: templates/gear/compare/camera_comparison.html:854
 msgid "Tripod socket"
-msgstr ""
+msgstr "Штативное крепление"
 
 #: templates/gear/compare/camera_comparison.html:861
 #: templates/gear/compare/lens_comparison.html:464
@@ -1137,19 +1132,19 @@ msgstr "через переходник"
 
 #: templates/gear/macros/common.html:6
 msgid "No data"
-msgstr ""
+msgstr "Нет данных"
 
 #: templates/gear/macros/macros_camera_specs.html:5
 msgid "Photo"
-msgstr ""
+msgstr "Фото"
 
 #: templates/gear/macros/macros_camera_specs.html:7
 msgid "Photo and video"
-msgstr ""
+msgstr "Фото и видео"
 
 #: templates/gear/macros/macros_camera_specs.html:8
 msgid "Cinema"
-msgstr ""
+msgstr "Синема-класс"
 
 #: templates/gear/macros/macros_camera_specs.html:9
 #: templates/gear/macros/macros_camera_specs.html:26
@@ -1162,65 +1157,63 @@ msgstr ""
 #: templates/gear/macros/macros_lens_specs.html:70
 #: templates/gear/macros/macros_lens_specs.html:87
 msgid "Other"
-msgstr ""
+msgstr "Другое"
 
 #: templates/gear/macros/macros_camera_specs.html:17
 #, fuzzy
 msgid "Mirrorless"
-msgstr "Макро объектив"
+msgstr "Беззеркальная"
 
 #: templates/gear/macros/macros_camera_specs.html:18
 msgid "DSLR"
-msgstr ""
+msgstr "Зеркальная"
 
 #: templates/gear/macros/macros_camera_specs.html:19
 #: templates/gear/macros/macros_camera_specs.html:86
 msgid "Rangefinder"
-msgstr ""
+msgstr "Дальномерный"
 
 #: templates/gear/macros/macros_camera_specs.html:20
 msgid "Compact"
-msgstr ""
+msgstr "Компактный"
 
 #: templates/gear/macros/macros_camera_specs.html:21
 msgid "Bridge"
-msgstr ""
+msgstr "Псевдозеркалка: c несъемным объективом"
 
 #: templates/gear/macros/macros_camera_specs.html:22
-#, fuzzy
 msgid "Action camera"
-msgstr "Совместимые камеры"
+msgstr "Экшн-камера"
 
 #: templates/gear/macros/macros_camera_specs.html:23
 #: templates/gear/macros/macros_camera_specs.html:52
 msgid "Medium format"
-msgstr ""
+msgstr "Средний формат"
 
 #: templates/gear/macros/macros_camera_specs.html:24
 #: templates/gear/macros/macros_camera_specs.html:53
 msgid "Large format"
-msgstr ""
+msgstr "Большой формат"
 
 #: templates/gear/macros/macros_camera_specs.html:25
-#, fuzzy
 msgid "Cinema camera"
-msgstr "Совместимые камеры"
+msgstr "Кинокамера"
 
 #: templates/gear/macros/macros_camera_specs.html:34
 msgid "Digital"
-msgstr ""
+msgstr "Цифровая"
 
 #: templates/gear/macros/macros_camera_specs.html:35
 msgid "Film"
-msgstr ""
+msgstr "Пленка"
 
 #: templates/gear/macros/macros_camera_specs.html:36
 msgid "Instant film"
-msgstr ""
+msgstr "Моментальная печать"
 
 #: templates/gear/macros/macros_camera_specs.html:47
 msgid "Full frame"
-msgstr ""
+msgstr "Полный кадр"
 
 #: templates/gear/macros/macros_camera_specs.html:48
 msgid "APS-C"
@@ -1232,27 +1225,27 @@ msgstr ""
 
 #: templates/gear/macros/macros_camera_specs.html:50
 msgid "Four Thirds"
-msgstr ""
+msgstr "Формат 4/3"
 
 #: templates/gear/macros/macros_camera_specs.html:51
 msgid "Micro Four Thirds"
-msgstr ""
+msgstr "Микро 4/3"
 
 #: templates/gear/macros/macros_camera_specs.html:54
 msgid "1-inch"
-msgstr ""
+msgstr "1-дюймовый тип"
 
 #: templates/gear/macros/macros_camera_specs.html:55
 msgid "2/3-inch"
-msgstr ""
+msgstr "2/3-дюймовый тип"
 
 #: templates/gear/macros/macros_camera_specs.html:56
 msgid "1/2-inch"
-msgstr ""
+msgstr "1/2-дюймовый тип"
 
 #: templates/gear/macros/macros_camera_specs.html:57
 msgid "1/3-inch"
-msgstr ""
+msgstr "1/3-дюймовый тип"
 
 #: templates/gear/macros/macros_camera_specs.html:66
 msgid "CMOS"
@@ -1285,21 +1278,20 @@ msgstr ""
 #: templates/gear/macros/macros_camera_specs.html:83
 #: templates/gear/macros/macros_lens_specs.html:38
 msgid "Electronic"
-msgstr ""
+msgstr "Электронный"
 
 #: templates/gear/macros/macros_camera_specs.html:84
 msgid "Optical"
-msgstr ""
+msgstr "Оптический"
 
 #: templates/gear/macros/macros_camera_specs.html:85
 msgid "Hybrid"
-msgstr ""
+msgstr "Гибридный"
 
 #: templates/gear/macros/macros_camera_specs.html:87
 #: templates/gear/macros/macros_lens_specs.html:86
-#, fuzzy
 msgid "None"
-msgstr "Нет"
+msgstr "Отсутствует"
 
 #: templates/gear/macros/macros_camera_specs.html:98
 msgid "TFT LCD"
@@ -1319,16 +1311,15 @@ msgstr ""
 
 #: templates/gear/macros/macros_camera_specs.html:102
 msgid "Vari-angle"
-msgstr ""
+msgstr "Поворотный экран"
 
 #: templates/gear/macros/macros_camera_specs.html:103
-#, fuzzy
 msgid "Tilting"
-msgstr "Стабилизация"
+msgstr "Наклонный"
 
 #: templates/gear/macros/macros_camera_specs.html:104
 msgid "Fixed"
-msgstr ""
+msgstr "Фиксированный"
 
 #: templates/gear/macros/macros_camera_specs.html:115
 msgid "SD"
@@ -1351,9 +1342,8 @@ msgid "microSD"
 msgstr ""
 
 #: templates/gear/macros/macros_camera_specs.html:120
-#, fuzzy
 msgid "CompactFlash"
-msgstr "Совместимые камеры"
+msgstr ""
 
 #: templates/gear/macros/macros_camera_specs.html:121
 msgid "CFexpress Type A"
@@ -1376,9 +1366,11 @@ msgid "Memory Stick"
 msgstr ""
 
 #: templates/gear/macros/macros_camera_specs.html:126
-#, fuzzy
 msgid "Internal storage"
-msgstr "Внутренний зум"
+msgstr "Внутренняя память"
+
+# ============================================================================
+
 
 #: templates/gear/macros/macros_lens_specs.html:5
 msgid "Body cap lens"
