@@ -23,7 +23,7 @@ web_router = APIRouter(tags=['FOV'])
 
 TEMPLATE = 'tools/calculator_fov.html'
 
-# todo
+
 async def render_form(request: Request, session: AsyncSession, **context):
     """Рендер формы с данными."""
     try:

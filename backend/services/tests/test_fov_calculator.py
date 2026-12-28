@@ -2,7 +2,7 @@ import math
 
 import pytest
 
-from backend.models.sensor import Sensor
+from backend.models.specs.camera_spec import SpecCamera
 from backend.services.fov_calculator import (
     calculate_fov,
     get_degrees_fov,
@@ -55,6 +55,7 @@ def test_get_degrees_fov_uses_full_frame_by_default(
         height=height,
         focal=50.0,
     )
+
     expected_width, expected_height = get_degrees_fov(
         width=36.0,
         height=24.0,
@@ -74,7 +75,7 @@ def test_get_size_of_frame_on_plane() -> None:
     assert result == pytest.approx(20.0)
 
 
-def test_calculate_fov_with_teleconverter(sensor: Sensor) -> None:
+def test_calculate_fov_with_teleconverter(sensor: SpecCamera) -> None:
     result = calculate_fov(
         sensor=sensor,
         focal=50.0,
@@ -83,23 +84,23 @@ def test_calculate_fov_with_teleconverter(sensor: Sensor) -> None:
     )
 
     expected_fov_width, expected_fov_height = get_degrees_fov(
-        width=sensor.width,
-        height=sensor.height,
+        width=sensor.sensor_width_mm,
+        height=sensor.sensor_height_mm,
         focal=70.0,
     )
 
-    assert result['focal'] == pytest.approx(70.0)
-    assert result['tc'] == pytest.approx(1.4)
-    assert result['fov_width_deg'] == pytest.approx(expected_fov_width)
-    assert result['fov_height_deg'] == pytest.approx(expected_fov_height)
+    assert result.focal == pytest.approx(70.0)
+    assert result.tc == pytest.approx(1.4)
+    assert result.fov_width_deg == pytest.approx(expected_fov_width)
+    assert result.fov_height_deg == pytest.approx(expected_fov_height)
 
-    assert result['frame_width_m'] == pytest.approx(
+    assert result.frame_width_m == pytest.approx(
         get_size_of_frame_on_plane(
             d=10,
             fov=math.radians(expected_fov_width),
         )
     )
-    assert result['frame_height_m'] == pytest.approx(
+    assert result.frame_height_m == pytest.approx(
         get_size_of_frame_on_plane(
             d=10,
             fov=math.radians(expected_fov_height),
@@ -107,7 +108,7 @@ def test_calculate_fov_with_teleconverter(sensor: Sensor) -> None:
     )
 
 
-def test_calculate_fov_without_teleconverter(sensor: Sensor) -> None:
+def test_calculate_fov_without_teleconverter(sensor: SpecCamera) -> None:
     result = calculate_fov(
         sensor=sensor,
         focal=50.0,
@@ -115,5 +116,26 @@ def test_calculate_fov_without_teleconverter(sensor: Sensor) -> None:
         selected_tc=None,
     )
 
-    assert result['focal'] == pytest.approx(50.0)
-    assert result['tc'] is None
+    expected_fov_width, expected_fov_height = get_degrees_fov(
+        width=sensor.sensor_width_mm,
+        height=sensor.sensor_height_mm,
+        focal=50.0,
+    )
+
+    assert result.focal == pytest.approx(50.0)
+    assert result.tc is None
+    assert result.fov_width_deg == pytest.approx(expected_fov_width)
+    assert result.fov_height_deg == pytest.approx(expected_fov_height)
+
+    assert result.frame_width_m == pytest.approx(
+        get_size_of_frame_on_plane(
+            d=10,
+            fov=math.radians(expected_fov_width),
+        )
+    )
+    assert result.frame_height_m == pytest.approx(
+        get_size_of_frame_on_plane(
+            d=10,
+            fov=math.radians(expected_fov_height),
+        )
+    )
